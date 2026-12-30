@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\eps}{\varepsilon}\newcommand{\half}{\tfrac12}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\dv}{\operatorname{div}}
+\newcommand{\M}{\mathcal M}\newcommand{\U}{\mathcal U}\newcommand{\B}{\mathcal B}\newcommand{\E}{\mathcal E}\newcommand{\F}{\mathcal F}
+\newcommand{\NN}{\mathcal N}\newcommand{\Le}{\mathcal L}\newcommand{\MM}{\mathsf M}\newcommand{\Pm}{\mathcal P}\newcommand{\Wm}{\mathcal W}
+\newcommand{\Gm}{\mathcal G}\newcommand{\Cm}{\mathcal C}\newcommand{\Dm}{\mathcal D}\newcommand{\Bm}{\mathcal R}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ang}{\nabla\mkern-12mu/\mkern3mu}\newcommand{\Lang}{\Delta\mkern-11mu/\mkern2mu}
+\newcommand{\Gt}{\widetilde G}\newcommand{\rt}{\widetilde\rho}\newcommand{\Sc}{\mathcal S}\newcommand{\GG}{\Gamma}
+\emergencystretch=2em\linespread{0.97}
+\title{\vspace{-16mm}Extensions across the inner horizon of nearly extremal\\ Reissner--Nordstr\"om--de Sitter black holes\\ without symmetry assumptions}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $0<\Lambda M^2<2/9$ and let the charge $Q$ be close enough to its extremal value. We prove that there is a nonempty open set of smooth initial data for the Einstein--Maxwell equations on $S^1\times S^2$, near the Reissner--Nordstr\"om--de Sitter black hole $(M,Q)$, whose maximal globally hyperbolic developments extend across a piece of the inner horizon as weak solutions with $C^1$ metric and H\"older continuous first derivatives ($C^2$ if $\Lambda M^2>0.1948$). No symmetry is assumed. So Christodoulou's form of strong cosmic censorship fails for smooth data near these black holes. A theorem of this kind for $\Lambda M^2$ near $2/9$, with $C^k$ metric and field for every finite $k$, and the plan of the proof are due to I.~D'Ambrosio (2026): the decay rate outside is raised by changes of gauge, and in the interior one starts from the infinite past of a strip around the inner horizon. Added here: an interior theorem that needs only decay faster than twice the surface gravity (damped gauge, sharp growth rates, interpolation) and solutions of the constraints of low regularity; so every $\Lambda M^2$ is covered. We use theorems of Hintz, Hintz--Vasy and Dyatlov, the master equations of Kodama--Ishibashi, and our own preprint on the modes, which has not been peer reviewed. How close to extremal is not computed. Nothing is shown for $\Lambda=0$, rough data or quantum fields.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The result}
+We consider the Einstein--Maxwell equations with a cosmological constant $\Lambda>0$,
+\begin{equation}\label{EM}
+\mathrm{Ric}(g)-\Lambda g=2T,\qquad T_{\mu\nu}=F_{\mu\alpha}F_\nu{}^\alpha-\tfrac14g_{\mu\nu}F_{\alpha\beta}F^{\alpha\beta},\qquad dF=0,\qquad \nabla^\mu F_{\mu\nu}=0,
+\end{equation}
+for a metric $g$ of signature $(-,+,+,+)$ and a $2$-form $F$. The Reissner--Nordstr\"om--de Sitter solutions are
+\begin{equation}\label{RN}
+g=-\mu\,dt^2+\mu^{-1}dr^2+r^2g_{S^2},\qquad \mu(r)=1-\frac{2M}r+\frac{Q^2}{r^2}-\frac{\Lambda r^2}3,\qquad F=\frac Q{r^2}\,dr\wedge dt .
+\end{equation}
+We always assume $M>0$, $Q\ne0$ and three simple positive zeros $r_-<r_+<r_c$ of $\mu$: the inner, the event and the cosmological horizon, with surface gravities $\kappa_j=\half|\mu'(r_j)|$. For $0<\Lambda M^2<2/9$ let $Q_{\rm ext}=Q_{\rm ext}(\Lambda,M)>0$ be the charge with $r_-=r_+<r_c$; for $|Q|<Q_{\rm ext}$ close to $Q_{\rm ext}$ there are three horizons.
+
+Smooth data on a closed $3$-manifold $\Sigma$ are a Riemannian metric $h$, a symmetric tensor $K$ and fields $E,B$ that satisfy the constraint equations. They have a unique maximal globally hyperbolic development \cite{CBG}. The inner horizon is a part of the boundary of this development for the data of the black hole itself.
+
+\begin{theorem}\label{T1} Let $\Lambda,M>0$ with $0<\Lambda M^2<2/9$. There is $Q_1<Q_{\rm ext}$ such that for every $Q$ with $Q_1<|Q|<Q_{\rm ext}$ there are $\delta>0$ and a nonempty set $\mathcal O$ of smooth Einstein--Maxwell data on $S^1\times S^2$, open in the $H^{21}$ topology, with the following properties.
+\begin{enumerate}\itemsep1pt
+\item[(a)] $\mathcal O$ contains data of the Reissner--Nordstr\"om--de Sitter solution $(M,Q)$, and also data whose developments have no Killing field except $0$.
+\item[(b)] For all data in $\mathcal O$ the maximal globally hyperbolic development $(\M,g,F)$ is a proper open subset of a connected Lorentzian manifold $(\widetilde\M,\widetilde g,\widetilde F)$. Here $\widetilde g$ is $C^1$ with H\"older continuous first derivatives (class $C^{1,\delta}$) and $\widetilde F$ is $C^{0,\delta}$; the second derivatives of $\widetilde g$ and the first derivatives of $\widetilde F$ are in $L^3_{\rm loc}$, and \eqref{EM} holds almost everywhere and hence in the weak sense. A future directed timelike curve of $\widetilde\M$ leaves $\M$.
+\item[(c)] The boundary of $\M$ in $\widetilde\M$ is a piece of a Lipschitz hypersurface, null at almost every point, that lies close to the inner horizon of a slowly rotating Kerr--Newman--de Sitter black hole, near its timelike infinity.
+\item[(d)] If $\Lambda M^2>(17\sqrt5-31)/36=0.1948\ldots$, then $Q_1$ can be chosen such that $\widetilde g$ is $C^2$ and $\widetilde F$ is $C^1$. More generally $\widetilde g\in C^k$, $\widetilde F\in C^{k-1}$ if $\lambda_*(\Lambda M^2)>k+1$, see \eqref{lam}.
+\end{enumerate}
+\end{theorem}
+\noindent The number $Q_1$ is not explicit. It depends on $\Lambda M^2$, and it is not enough that the charge is near the extremal one in an everyday sense: for $\Lambda M^2=0.0074$ and $|Q|/M=1.0012$, where $(r_+-r_-)/r_+\approx0.02$, the condition of our proof is not yet satisfied, according to a numerical calculation (Table~\ref{tab}).
+
+\emph{Meaning} (compare \cite[Section 1.2]{DA}). Strong cosmic censorship says that for generic data the maximal development has no extension. In Christodoulou's formulation \cite{Chr} an extension counts if the metric is continuous and the Christoffel symbols are locally square integrable. A nonempty open set of data with extensions contradicts every notion of ``generic'' for which generic sets are dense. So for smooth data and $\Lambda>0$ this formulation fails near these black holes, and so does the one that excludes every extension with a continuous metric. The formulation with $C^2$ metrics is contradicted here only for $\Lambda M^2>0.1948$. The equations are classical. With quantum fields the inner horizon becomes singular in the cases treated by Hollands, Wald and Zahn \cite{HWZ} and in \cite{C4}; the reaction on the geometry is not computed there.
+
+\subsection{Credit, and what is used}\label{sec:credit}
+\emph{The plan is D'Ambrosio's.} The preprint \cite{DA} (Zenodo record 25663791, 26 December 2026) states, with a proof: for every $\Lambda>0$ and every finite $k$ there is a nonempty open set of smooth data on $S^1\times S^2$, without symmetry assumptions, whose developments extend with $C^k$ metric and field; the data are near a black hole whose three horizons nearly coincide, so $\Lambda M^2$ is close to $2/9$. The present paper follows the plan of \cite{DA}. From there are: the argument that raises the exterior decay rate in finitely many steps, each with a change of gauge (\cite[Section 5]{DA}, our Section~\ref{sec:ext}); the coordinates of the strip around the inner horizon and the idea to solve there from the infinite past (\cite[Section 6]{DA}, our Sections~\ref{sec:strip}, \ref{sec:sol}); the change of the constraints on one side of the boundary, and the gluing (\cite[Sections 7, 8.4]{DA}, our Sections~\ref{sec:beyond}, \ref{sec:end}); the two lemmas on the maximal development (\cite[Section 8]{DA}, our Section~\ref{sec:proof}). We have read these parts of \cite{DA} and write out the proofs that we need; we do not claim to have checked the whole text.
+
+\emph{Added here.} The interior argument of \cite{DA} needs decay faster than a large multiple of $\kappa_-$ that is not computed, and this forces $\Lambda M^2$ near $2/9$. For fixed $\Lambda M^2$ the exterior gives any rate below $\lambda_*\kappa_-$, where $\lambda_*>2$, but $\lambda_*\to2$ as $\Lambda M^2\to0$. So one needs an interior theorem with the exact threshold $2$. This is Theorem~\ref{T3}. Its ingredients are a gauge condition with a damping term that removes the boost weights of the metric components (Lemma~\ref{weights}), energy estimates with sharp growth rates in a thin strip (Lemmas~\ref{L1}, \ref{Lk}), interpolation between them (Proposition~\ref{Psol}), a description of the boundary for metrics that are only $C^1$ (Proposition~\ref{Pbd}), and a solution of the constraints beyond it at the same regularity (Proposition~\ref{Pbeyond}). The operators used in the last step are those of Mao and Tao \cite{MT} and Mao, Oh and Tao \cite[Lemma 2.5]{MOT}. We also show that $\mathcal O$ contains data without Killing fields (Lemma~\ref{Lnokill}). Neither theorem contains the other: \cite{DA} gives every $C^k$, and $F$ in $C^k$, near one value of $\Lambda M^2$.
+
+\emph{Inputs.} Theorem~\ref{T1} rests on the following results, which are quoted and not proved here.
+\begin{enumerate}\itemsep1pt
+\item[(I1)] Hintz \cite{H}: nonlinear stability of the exterior of slowly rotating Kerr--Newman--de Sitter black holes, with some exponential rate.
+\item[(I2)] Hintz and Vasy \cite{HV16,HV18}, Dyatlov \cite{Dy}: resolvents of tensor wave operators in a strip below the real axis, with normally hyperbolic trapping, and their continuity in the parameters.
+\item[(I3)] Kodama and Ishibashi \cite{KI} and \cite[Section 5]{H}: the reduction of the linearised equations to master equations.
+\item[(I4)] Our own preprint \cite{C2}, \textbf{which has not been peer reviewed}: near extremality no mode decays more slowly than $\lambda'\kappa_-$, for any $\lambda'<\lambda_*$ (Corollary 3 there), and in the exterior a solution of the linearised equations with a complex frequency that is no mode is pure gauge (Lemma 22 there). The numbers $\lambda$ and the prediction are those of Dias, Reall and Santos \cite{DRS}.
+\item[(I5)] Standard facts: \cite{CBG}, local existence \cite{HKM}, linearisation of the constraints \cite{Mon,Arm}, and \cite{BS}.
+\end{enumerate}
+Theorem~\ref{T3} on the interior uses only (I5).
+
+\subsection{The two parts}
+For $b=(M,\mathbf a,Q)$ near $b_0=(M_0,0,Q_0)$ let $(g_b,A_b)$ be the Kerr--Newman--de Sitter solution with angular momentum parameter $\mathbf a\in\R^3$, and $\kappa(b)$ the surface gravity of its inner horizon. ``$O(\cdot)$ with all derivatives'' refers to components in coordinates in which $g_b$ is stationary and smooth at the horizons. Let $\alpha(b_0)$ be the infimum of $-\im\omega$ over all modes of the gravitational and electromagnetic perturbations of $b_0$, both parities, both fields, all angular momenta, and $\gamma_0(b_0)$ half the rate at which light rays leave the photon sphere; see Section~\ref{sec:bh}.
+
+\begin{theorem}[exterior; the argument is that of {\cite[Proposition 5.4]{DA}}]\label{T2} Let $b_0$ be a Reissner--Nordstr\"om--de Sitter black hole as above and $0<\rho<\min(\alpha(b_0),\gamma_0(b_0))$. There are $\delta_0>0$ and a time function $t_*$, whose level sets are spacelike and cross both horizons, such that smooth data on $\{t_*=0\}$, $r\in J=[r_+-\delta_0,r_c+\delta_0]$, that are close enough in $H^{21}$ to those of $b_0$ have a solution on $\{t_*\ge0,r\in J\}$. After a constant duality rotation of $F$ there are $b$ and late coordinates, on a slightly smaller interval $J$, with
+\[g-g_b,\ A-A_b=O(e^{-\rho t_*})\quad\text{with all derivatives, }F=dA .\]
+As the data tend to those of $b_0$, $b$ tends to $b_0$.
+\end{theorem}
+
+In the interior let $u=t-r_*$, $dr_*=dr/\mu$; $u$ and $r$ are regular coordinates at the part of the inner horizon that starts at timelike infinity, where $u\to+\infty$. The analogous coordinate for $g_b$ is in Section~\ref{sec:bh}. Put $w=\kappa(b)u$, $q=(r-r_-(b))/\kappa(b)$, $s=-w-q$.
+
+\begin{theorem}[interior]\label{T3} Let $b_0$ be a Reissner--Nordstr\"om--de Sitter solution (or, for $\Lambda=0$, a Reissner--Nordstr\"om solution) with simple zeros $r_-<r_+$. Let $N>2$, $5/2<\sigma<N+\half$ and $r_-(b_0)<r_A<r_+(b_0)$. There is a neighbourhood of $b_0$, depending on $N$, $\sigma$ and $r_A$, such that the following holds for $b$ in it. Let $(g,F)$, $F=dA$, be a smooth solution of \eqref{EM} near $\{r=r_A,u\ge u_0\}$ with $g-g_b$, $A-A_b=O(e^{-N\kappa(b)u})$ with all derivatives. Then there are $q_1>0$, $s_0$, $C$ and a locally Lipschitz function $\beta$ on $\{s<s_0\}\times S^2$, $|\beta|\le Ce^{Ns}$, such that:
+\begin{enumerate}\itemsep1pt
+\item[(a)] the future development of the data on a late part of $\{r=r_A\}$ contains $\U=\{s<s_0,\ \beta<q\le q_1\}$, and the hypersurface $q=\beta$ is null at almost every point;
+\item[(b)] in a suitable gauge, $g-g_b$ and $A-A_b$ extend from $\U$ to $\{s<s_0,\ |q|\le q_1\}$ as functions of $s$ with values in $H^\sigma$, with $s$-derivative in $H^{\sigma-1}$ and norms $\le Ce^{Ns}$; so $g$ is $C^{1,\delta}$ and $F$ is $C^{0,\delta}$ for $\delta<\min(1,\sigma-\frac52)$;
+\item[(c)] in every neighbourhood of every point of $q=\beta$ there are a point $y_1$ of $q=\beta$, a ball $B$ around $y_1$ and a solution $(g',F')$ of \eqref{EM} on $B$, of the same class, that agrees with $(g,F)$ on $B\cap\U$.
+\end{enumerate}
+If $N>k+1$, then with $\sigma>k+\frac32$ the metric is $C^k$ and the field $C^{k-1}$.
+\end{theorem}
+\noindent Theorem~\ref{T1} follows with $N$ slightly smaller than $\rho/\kappa_-$, since $\alpha/\kappa_-\to\lambda_*>2$ in the extremal limit, while $\gamma_0$ stays positive.
+
+\subsection{The idea}
+In a regular coordinate $V\sim-e^{-\kappa_-v}$ a tail $e^{-\alpha v}$ is $|V|^{\alpha/\kappa_-}$, which is $C^2$ for $\alpha>2\kappa_-$. One would like to say that the equations are then an ordinary local problem at $V=0$. But near timelike infinity the region is not compact. In coordinates in which the background and the data have unit size it is an infinite strip; one unit of the time $s$ belongs to a factor $e$ in $V$, and in each unit a transversal derivative $\partial_q$ gains a factor $e$: the blue shift. So one needs a local theory whose \emph{linear} growth per unit time is known exactly. The $H^\sigma$ norm grows like $e^{(\sigma-\frac12)s}$, the data grow like $e^{Ns}$, and therefore $H^\sigma$ is controlled if $\sigma<N+\half$. The classical theory of quasilinear wave equations in three space dimensions needs $\sigma>5/2$. This gives $N>2$, and nothing else enters.
+
+There are two obstacles. In the usual wave gauge the components $h_{qq}$ and $h_{qA}$ of the metric perturbation have boost weights $2$ and $1$ and grow faster by these powers of $e^s$; one would need $N>4$. They are gauge quantities, and a term of order zero in the gauge condition removes the growth. Further, the lower order terms have no smallness and could produce growing solutions. In a thin strip $|q|\le q_1$ they are absorbed: waves stay long only near $q=0$, and there the only scale invariant term is the one that the gauge has made harmless.
+
+\subsection{Other work}
+\emph{Linear theory.} Hintz and Vasy \cite{HV} related the regularity at the inner horizon to the decay outside. Cardoso, Costa, Destounis, Hintz and Jansen \cite{CCDHJ} found numerically that the decay near extremality is fast enough for the violation of Christodoulou's formulation by scalar waves, and Dias, Reall and Santos \cite{DRS} the much stronger violation for the coupled gravitational and electromagnetic waves. For rotating black holes without charge the linear theory points the other way \cite{DERS}; for Kerr--Newman--de Sitter see \cite{DDSG,Sa}.
+\emph{Rough data.} Dafermos and Shlapentokh-Rothman \cite{DSR} proposed to save the conjecture for $\Lambda>0$ by admitting data that are not smooth. Theorem~\ref{T1} is about smooth data and says nothing against this.
+\emph{Nonlinear theory.} In spherical symmetry, with a scalar field, see Costa, Gir\~ao, Nat\'ario and Silva \cite{CGNS}, Rossetti \cite{Ro} and, for $\Lambda=0$, Luk and Oh \cite{LO} and Kehle and Van de Moortel \cite{KV}. Without symmetry Dafermos and Luk \cite{DL} proved the $C^0$ stability of the Cauchy horizon of Kerr; the route from \cite{H} to charged black holes with $\Lambda>0$ is indicated in \cite[Section 1.6]{DL}. For $\Lambda=0$ the decay is only polynomial and the inner horizon is expected to be singular; near timelike infinity of Kerr this is studied by Gurriaran \cite{Gu}, and see Luk and Sbierski \cite{LS,Lu}. There is no conflict: the exponential decay that we use is absent there.
+\emph{Our related preprints.} \cite{C2} treats the linearised equations on the fixed black hole and is used here as input (I4). \cite{C1} determines the modes of scalar waves and is not used. \cite{C3} treats the nonlinear equations with a scalar field in spherical symmetry, where gravity has no waves of its own and the extensions have only square integrable Christoffel symbols. \cite{C4} treats a massive test field, classical and quantum, on a fixed black hole.
+Besides \cite{DA} we have not found a nonlinear result without symmetry on inner horizons for $\Lambda>0$. We searched on 30 December 2026: the papers that cite \cite{H,HV,CCDHJ,DSR,DRS,DERS,DL,LO}, the arXiv listings of October to December 2026 in gr-qc and of November and December in math.AP, zbMATH and GitHub, by titles. Other preprint servers were not searched, and we make no claim of priority.
+
+\subsection{What is not shown}
+The distance to the extremal charge and the size of $\mathcal O$ are not computed, and there is no explicit black hole. The extension is constructed in small balls around points of a piece of the inner horizon near timelike infinity, not along all of it. It is not shown that it is unique or that it is not unique. $C^2$ metrics are obtained only for $\Lambda M^2>0.1948$; the linear theory suggests them for all $\Lambda M^2$. Nothing is said about data of low regularity, perturbed black holes with $\Lambda=0$ (Theorem~\ref{T3} allows $\Lambda=0$, but the exponential decay that it assumes is not to be expected there), the vacuum equations, charged matter, or black holes in nature, whose charge is believed to be far from extremal. Nothing is said about the reaction of quantum fields.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.86]
+\draw[thick] (-2.7,-2.7) node[left] {\small event horizon} -- (0,0);
+\draw[thick] (2.7,-2.7) node[right] {\small cosmological horizon} -- (0,0);
+\draw[very thick,dashed] (0,0) -- (-2.6,2.6) node[left] {\small $q=\beta$};
+\draw (0,0) .. controls (-1,-0.05) and (-1.9,-0.35) .. (-3.5,-1.4) node[left] {\small $r=r_A$};
+\draw (0,0) .. controls (-0.8,0.45) and (-1.6,1.0) .. (-3.1,1.7) node[left] {\small $q=q_1$};
+\draw (0,0) .. controls (1,-0.05) and (1.9,-0.35) .. (3.5,-1.4) node[right] {\small $r=r_c+\delta_0$};
+\draw (-3.5,-1.4) .. controls (-1.5,-2.5) and (1.5,-2.5) .. (3.5,-1.4) node[pos=0.5,below] {\small $t_*=0$};
+\draw (-1.75,1.75) circle (0.42); \node at (-1.05,2.2) {\small $B$}; \fill (-1.75,1.75) circle (1.4pt);
+\node at (-2.5,1.9) {\small $\U$}; \node at (0,-1.35) {\small $N_1$}; \node at (-2.4,0.3) {\small $N_2$}; \fill (0,0) circle (1.6pt) node[above right] {\small $s=-\infty$};
+\end{tikzpicture}
+\caption{The regions of the proof: $N_1$ from Theorem~\ref{T2}, $N_2$ from Section~\ref{sec:to}, $\U$ from Sections~\ref{sec:sol} and \ref{sec:bd}, and the ball $B$ from Section~\ref{sec:beyond}. After \cite[Figure 1]{DA}.}\label{fig}
+\end{figure}
+
+\section{The black holes and the quoted facts}\label{sec:bh}
+\subsection{Near the inner horizon}
+In the interior $r_-<r<r_+$ the future is the direction of decreasing $r$. With $u=t-r_*$ the solution \eqref{RN} is $-\mu\,du^2-2\,du\,dr+r^2g_{S^2}$, $F=\frac Q{r^2}dr\wedge du$, regular at $r=r_-$. In the coordinates $w=\kappa u$, $q=(r-r_-)/\kappa$, $\kappa=\kappa_-$, it is
+\begin{equation}\label{strip}
+g_0=G\,dw^2-2\,dw\,dq+r^2g_{S^2},\qquad G(q)=-\frac\mu{\kappa^2}=2q+O(q^2),\qquad F_0=\frac Q{r^2}\,dq\wedge dw .
+\end{equation}
+So $g_0^{wq}=-1$, $g_0^{qq}=-G$, $g_0^{ww}=0$. These coordinates, and $s=-w-q$, are those of \cite[Section 6.1]{DA}. We write $\partial_w,\partial_q$ for the derivatives with the other one of $(w,q)$ fixed and $D_q$ for the derivative in $q$ with $s$ fixed. Then
+\begin{equation}\label{nl}
+\partial_w=-\partial_s,\qquad n:=-\partial_q=\partial_s-D_q,\qquad l:=\partial_s+\half G\,n ;
+\end{equation}
+$n$ and $l$ are future directed and lightlike for $g_0$, $g_0(l,n)=-1$, and $g_0^{-1}(ds,ds)=-2-G$. So $s$ is a time function near $q=0$, it increases to the future, and $s\to-\infty$ is timelike infinity.
+
+The Kerr--Newman--de Sitter solutions have the same form. With $\varrho^2=r^2+a^2\cos^2\theta$, $\lambda_a=\Lambda a^2/3$, $a=|\mathbf a|$, and coordinates $(u,r,\theta,\phi_*)$ that are regular at the inner horizon \cite[(6.3)]{DA}
+\[
+g_b=-\frac{\Delta_r}{(1+\lambda_a)^2\varrho^2}\,\vartheta^2-\frac2{1+\lambda_a}\,\vartheta\,dr+\frac{\varrho^2}{\Delta_\theta}d\theta^2+\frac{\Delta_\theta\sin^2\theta}{(1+\lambda_a)^2\varrho^2}\bigl(a\,du-(r^2+a^2)d\phi_*\bigr)^2,\quad \vartheta=du-a\sin^2\theta\,d\phi_* .
+\]
+We replace $\phi_*$ by the corotating angle $\phi_*-a(r_-^2+a^2)^{-1}u$ and define $w,q,s$ as above with $r_-(b),\kappa(b)$. Then $\partial_w$ is, up to the factor $1/\kappa(b)$, the Killing field that generates the inner horizon. We use only the following. There is $q_*\in(0,1]$, depending on $b_0$, such that on $|q|\le q_*$ the components of $g_b$ and of a suitable potential $A_b$ of $F_b$ do not depend on $s$, are smooth, and converge to those of $g_0,A_0$ in every $C^n$ as $b\to b_0$; we write $\eps_b$ for the distance in a fixed large $C^n$. The hypersurface $q=0$ is null for $g_b$, and $\partial_w$ is lightlike there and orthogonal to it. Also $g_b(\partial_q,\partial_q)=0$. For $r_-(b)<r<r_+(b)$ the function $-r$ is a time function.
+
+We use units with $r_-(b_0)=1$.
+
+\subsection{Modes and the photon sphere}\label{sec:modes}
+On $(r_+,r_c)$ let $dz=dr/\mu$. The gravitational and electromagnetic perturbations of \eqref{RN} with angular momentum $\ell$ are described by equations $\psi_{zz}+(\omega^2-V)\psi=0$ \cite{KI}. For the axial ones, with $L=\ell(\ell+1)$,
+\begin{equation}\label{V}
+V_{\ell,\pm}=\frac\mu{r^2}\Bigl(L-\frac{q_\pm}r+\frac{4Q^2}{r^2}\Bigr),\qquad q_\pm=3M\mp\bigl(9M^2+4Q^2(L-2)\bigr)^{1/2},
+\end{equation}
+$\ell\ge2$ for the sign $-$ and $\ell\ge1$ for the sign $+$. The polar ones have two other potentials with the same modes \cite[Lemma 9]{C2}. A \emph{mode} is a frequency $\omega\in\C$ with a solution $\psi\not\equiv0$ of one of these equations such that $e^{-i\omega t}\psi$ is smooth across the future event and cosmological horizons. No mode has $\im\omega\ge0$: this is due to Hintz \cite[Section 5]{H}. (The axial potentials printed in \cite[page 68]{H} contain a slip, which D'Ambrosio found and repaired \cite[Remark 4.2]{DA}; the conclusion holds.) Recall that $\alpha=\inf(-\im\omega)$. The function $\mu/r^2$ has the derivative $-2r^{-3}(1-3M/r+2Q^2/r^2)$, with at most two positive zeros, and vanishes at $r_-,r_+,r_c$. So it has exactly one critical point $r_P$ in $(r_+,r_c)$, a nondegenerate maximum: the photon sphere. In particular the black hole is non-degenerate in the sense of \cite[Definition 3.1]{H}. Put $f_2=\mu/r^2$ and
+\begin{equation}\label{gam0}
+\gamma_0=\half r_P^2\bigl(-\half f_2(r_P)f_2''(r_P)\bigr)^{1/2} .
+\end{equation}
+Null geodesics near the photon sphere leave it at the rate $e^{2\gamma_0t}$.
+
+Let $h=1-2\Lambda r_0^2\in(0,1)$, where $r_0$ is the radius of the double horizon of the extremal black hole with the same $\Lambda$ and $M$, so that $M=r_0(1-\frac23\Lambda r_0^2)$, and let
+\begin{equation}\label{lam}
+\lambda_*=\half+\Bigl(\frac14+\frac{6+h-\sqrt{h^2+12(1+h)}}h\Bigr)^{1/2} .
+\end{equation}
+This number was found by Dias, Reall and Santos \cite{DRS} from the geometry near the horizon.
+\begin{proposition}[{\cite[Corollary 3]{C2}}]\label{Pmodes} Fix $\Lambda,M$ with $0<\Lambda M^2<2/9$. Then $\lambda_*>2$, and $\alpha/\kappa_-\to\lambda_*$ as $|Q|\to Q_{\rm ext}$.
+\end{proposition}
+The first statement is elementary: $\lambda_*>2$ means $6-h>\sqrt{h^2+12(1+h)}$, that is $24>24h$. In the same way $\lambda_*>3$ means $6-5h>\sqrt{h^2+12(1+h)}$, that is $h^2-3h+1>0$ or $h<(3-\sqrt5)/2$. With $x=\Lambda r_0^2=(1-h)/2$ we have $\Lambda M^2=x(1-\frac23x)^2$, which increases for $x<\half$, and at $x=(\sqrt5-1)/4$ it is $(17\sqrt5-31)/36$.
+
+\subsection{Operators}
+For $b$ near $b_0$ let $\Pm_b$ be the Einstein--Maxwell operator linearised at $(g_b,A_b)$, acting on pairs $(h,a)$, and
+\[\Dm_b(X,\chi)=(\Le_Xg_b,\ \iota_XF_b+d\chi),\qquad \Cm_b(h,a)=\bigl(\dv h-\half d\tr h,\ \dv a\bigr).\]
+$\Dm_b$ gives the pure gauge solutions, since $\Le_XA_b=\iota_XF_b+d(\iota_XA_b)$, so $\Pm_b\Dm_b=0$. After multiplication of its rows by constants there is a first order operator $\Bm_b$ (a symmetrised gradient and a gradient) such that $\Wm_b=\Pm_b+\Bm_b\Cm_b$ and $\Gm_b=\Cm_b\Dm_b$ have the principal part $\nabla^\alpha\nabla_\alpha$ on every component. Then $\Wm_b\Dm_b=\Bm_b\Gm_b$. Let $t_*$ be as in \cite{H}: $t_*-t$ is a function of $r$ for $b_0$, and the level sets are spacelike and cross both horizons. All operators are stationary, and hats denote the families $\widehat\Wm_b(\omega)=e^{i\omega t_*}\Wm_be^{-i\omega t_*}$. A \emph{generalised mode} is a finite sum $e^{-i\omega t_*}\sum_mt_*^mU_m$ with $U_m$ smooth and independent of $t_*$ on $r\in J$. For a bounded open set $I\subset\C$ let $\Res_I(\Wm_b)$ be the space of sums of generalised modes with frequencies in $I$ in the kernel of $\Wm_b$, and similarly for $\Gm_b$.
+
+\begin{proposition}\label{Pstrip} Let $0<\rho'<\gamma_0(b_0)$. For $b$ near $b_0$ the inverses $\widehat\Wm_b(\omega)^{-1}$, $\widehat\Gm_b(\omega)^{-1}$ are meromorphic near $\{-\rho'\le\im\omega\le0\}$ with finitely many poles there, and for large $|\re\omega|$ they are bounded by powers of $|\omega|$, from smooth functions to every Sobolev space with a finite loss of derivatives. If no pole for $b_0$ lies on the boundary of the bounded open set $I\subset\{-\rho'<\im\omega\le0\}$, then for $b$ near $b_0$ the spaces $\Res_I(\Wm_b)$, $\Res_I(\Gm_b)$ have constant dimension and bases that depend continuously on $b$.
+\end{proposition}
+\begin{proof} This is \cite[Theorem 5.4 and Proposition 5.11]{HV18}, see \cite[Section 4]{H} for the black holes with charge, applied to the conjugated operators $e^{\rho't_*}\Wm_be^{-\rho't_*}$; the argument is that of \cite[Lemmas 5.1, 5.2]{DA} and \cite[Lemma 21]{C2}. The hypothesis to be checked is that at the photon sphere the skew-adjoint part of the subprincipal operator, divided by $|\omega|$, is less than $\half\nu_{\min}$ for some inner product on the fibres, where $\nu_{\min}$ is the minimal expansion rate of the Hamilton flow; see \cite[Remark 5.1]{HV18}, \cite[Section 4.4]{HV16} and \cite[Theorem 1]{Dy}. On $|\omega|=1$ the flow moves $t_*$ with speed $2/\mu(r_P)$, so $\half\nu_{\min}=2\gamma_0/\mu(r_P)$, and the conjugation adds $2\rho'/\mu(r_P)$. So it is enough that for $\rho'=0$ the skew-adjoint part can be made smaller than any given positive number. All conditions persist for $b$ near $b_0$.
+
+We repeat the proof of this from \cite[Lemma 5.1]{DA}; for $\Wm$ see also \cite[Lemma 7.2]{H}. Let $\xi$ be the covector along a trapped geodesic. The subprincipal operator is, up to a factor, $2\nabla_\xi+m$, where $\nabla_\xi$ is parallel transport and $m$ the symbol of the first order terms. It suffices to find a filtration of the bundle, invariant under this transport, such that the transport on each quotient of successive subbundles preserves a positive definite metric: then one multiplies the metric on the $j$-th quotient by $\nu^{-2j}$ with small $\nu$. Let $e_\nu=\xi^\mu F_{\mu\nu}$; then $e\perp\xi$. For $\Gm$ one finds $m(X,\chi)=(0,-e\cdot X)$. For $\Wm$, from $4\,\delta T$ with $\delta F_{\mu\nu}=\xi_\mu a_\nu-\xi_\nu a_\mu$ and from the Christoffel symbols in $\nabla^\mu F_{\mu\nu}$, $m(h,a)=(m_1a,m_2h)$ with
+\begin{gather*}
+(m_1a)_{\mu\nu}=4\bigl(\xi_\nu F_{\mu\rho}a^\rho+\xi_\mu F_{\nu\rho}a^\rho+e_\mu a_\nu+e_\nu a_\mu-g_{\mu\nu}\,e\cdot a\bigr),\\ (m_2h)_\nu=-c^\lambda F_{\lambda\nu}-e^\lambda h_{\lambda\nu},\qquad c_\nu=\xi^\mu h_{\mu\nu}-\half\xi_\nu\tr h .
+\end{gather*}
+Consider $0\subset\mathsf G\subset\mathsf K\subset S^2T^*\oplus T^*$, where $\mathsf G$ is the image of the symbol of $\Dm$, all $(\xi\otimes X+X\otimes\xi,\chi\xi)$, and $\mathsf K$ the kernel of the symbol $(h,a)\mapsto(c,\xi\cdot a)$ of $\Cm$. The space $\mathsf K/\mathsf G$ consists of the pairs $(h,a)$ of a trace-free symmetric tensor and a covector on the Euclidean plane $\xi^\perp/\R\xi$, and there $m(h,a)=(4(e\otimes a+a\otimes e-(e\cdot a)g),-h(e,\cdot))$. This is skew for the metric $|h|^2+8|a|^2$, because $\langle4(e\otimes a+a\otimes e),h\rangle=8h(e,a)$. On $\mathsf G$ and on the last quotient $m$ is $(X,\chi)\mapsto(0,-e\cdot X)$ and $(c,d)\mapsto(4d\,e,0)$. A covector that is only transported in parallel has the filtration $\R\xi\subset\xi^\perp\subset T^*$ with invariant metrics on the quotients; one adds the scalar part at the beginning, respectively at the end of this filtration.
+\end{proof}
+\begin{proposition}[{\cite[Lemma 22]{C2}}]\label{Pgauge} Let $U$ be a generalised mode of one frequency $\omega$, $\im\omega<0$, with $\Pm_{b_0}U=0$ on $r\in J$, and let $\omega$ be no mode. If $\delta_0$ is small, then $U=\Dm_{b_0}(X,\chi)$ with generalised modes $X,\chi$ of the same frequency that are smooth on $r\in J$.
+\end{proposition}
+For $\ell=0$ this is Birkhoff's theorem, for axial perturbations and for polar ones with $\ell\ge2$ it is contained in \cite[Section 5]{H}. The polar perturbations with $\ell=1$ need care: a spherically symmetric scalar wave appears, whose modes decay slowly, but it is pure gauge. This was shown in \cite[Section 4.5]{DA} and, in the same way, in \cite{C2}.
+
+\begin{theorem}[Hintz {\cite[Theorems 1.1, 9.2, Remark 9.3]{H}}]\label{TH} The conclusion of Theorem~\ref{T2} holds with some rate $\alpha_{\rm in}>0$, which depends only on $b_0$, in place of $\rho$.
+\end{theorem}
+There, $\alpha_{\rm in}$ is a weight that is fixed by the linear theory at $b_0$ before the data are chosen. That $b\to b_0$ follows from the Nash--Moser iteration in the proof, which starts at $b_0$ \cite[Theorem 11.2]{HV18}. Hintz remarks that ``we do not obtain any explicit bounds here'' but that the arguments ``can in fact easily be seen to provide a value for $\alpha$ in terms of the spectral gaps of certain wave equations'' \cite[Remark 1.2]{H}. The step to every rate below the gap is \cite[Proposition 5.4]{DA}.
+
+\section{The exterior: every rate below the gap}\label{sec:ext}
+We prove Theorem~\ref{T2}, following \cite[Lemma 5.3, Proposition 5.4]{DA}. Fix $\rho'$ with $\rho<\rho'<\min(\alpha(b_0),\gamma_0(b_0))$.
+\begin{lemma}\label{Lres} Let $I$ be a bounded open set in $\{-\rho'<\im\omega<0\}$ whose boundary contains no pole of $\widehat\Wm_{b_0}^{-1}$, $\widehat\Gm_{b_0}^{-1}$. For $b$ near $b_0$
+\begin{equation}\label{res}
+\{U\in\Res_I(\Wm_b):\Cm_bU=0\}=\Dm_b\Res_I(\Gm_b).
+\end{equation}
+\end{lemma}
+\begin{proof} The inclusion $\supset$ follows from $\Wm_b\Dm_b=\Bm_b\Gm_b$ and $\Cm_b\Dm_b=\Gm_b$. Let $b=b_0$ and let $U$ be in the left side. Then $\Pm_{b_0}U=0$. The parts of $U$ with different frequencies have the same property. Their frequencies satisfy $0<-\im\omega<\alpha(b_0)$, so they are no modes, and by Proposition~\ref{Pgauge} $U=\Dm_{b_0}(X,\chi)$ with generalised modes with the same frequencies. Since $\Gm_{b_0}(X,\chi)=\Cm_{b_0}U=0$, $U$ is in the right side. Moreover $\Dm_{b_0}$ is injective on $\Res_I(\Gm_{b_0})$: if $\Dm_{b_0}(X,\chi)=0$, then $X$ is a Killing field of $g_{b_0}$, so it has frequency $0$, so $X=0$; then $d\chi=0$ and $\chi=0$ for the same reason.
+
+Now let $b$ move. By Proposition~\ref{Pstrip} both spaces $\Res_I$ have constant dimension and continuous bases. The left side of \eqref{res} is the kernel of $\Cm_b$ on the first one, so its dimension is at most that for $b_0$. The right side is the image of the second one under $\Dm_b$, so its dimension is at least that for $b_0$. With the inclusion $\supset$ the equality persists.
+\end{proof}
+So no analysis of the modes of rotating black holes is needed: in the strip every solution of the linearised equations is pure gauge, for $b$ near $b_0$.
+
+\begin{proof}[Proof of Theorem~\ref{T2}] Suppose that $U=(g-g_b,A-A_b)=O(e^{-ct_*})$ with all derivatives for some $c<\rho$; by Theorem~\ref{TH} this holds for $c=\alpha_{\rm in}$, if $\alpha_{\rm in}<\rho$. We show that after a change of coordinates and of the potential the rate is at least $\min(1.3c,\rho)$. Choose
+\[0.8c<a<0.9c,\qquad \min(1.3c,\rho)<a'<\min(1.5c,\rho')\]
+such that $\widehat\Wm_{b_0}^{-1}$, $\widehat\Gm_{b_0}^{-1}$ have no poles on the lines $\im\omega=-a$, $\im\omega=-a'$. Then the same holds for $b$ near $b_0$. Let $v$ be $U$ multiplied by a smooth function of $t_*$ that is $0$ for early and $1$ for late times. As $(g,A)$ and $(g_b,A_b)$ solve the equations, Taylor's formula gives $\Pm_bv=O(e^{-2ct_*})$. The transform $\widehat v(\omega)=\int e^{i\omega t_*}v\,dt_*$ is holomorphic for $\im\omega>-c$ and decreases rapidly on horizontal lines. For $\im\omega=-a$ put $\widehat z=\widehat v-\widehat\Dm_b\widehat\Gm_b^{-1}\widehat\Cm_b\widehat v$. Then $\widehat\Cm_b\widehat z=0$, hence $\widehat\Wm_b\widehat z=\widehat\Pm_b\widehat z=\widehat\Pm_b\widehat v$ and
+\begin{equation}\label{split}
+\widehat v=\widehat\Dm_b\widehat\Gm_b^{-1}\widehat\Cm_b\widehat v+\widehat\Wm_b^{-1}\widehat\Pm_b\widehat v .
+\end{equation}
+The first term is the transform of $\Dm_b\Xi_0$ with $\Xi_0=O(e^{-at_*})$, by Proposition~\ref{Pstrip}. In the second term $\widehat\Pm_b\widehat v$ is holomorphic for $\im\omega>-2c$, and $2c>a'$. We shift the contour to $\im\omega=-a'$. The remainder is $O(e^{-a't_*})$. The residues give a sum $R$ of generalised modes with frequencies in $-a'<\im\omega<-a$, with $\Wm_bR=0$, and $\Cm_bR=0$, because $\widehat\Cm_b\widehat\Wm_b^{-1}\widehat\Pm_b\widehat v=\widehat\Cm_b\widehat z=0$ on the first line and therefore identically. By Lemma~\ref{Lres}, $R=\Dm_b\Xi_1$ with $\Xi_1=O(e^{-at_*})$. We take real parts and obtain a vector field $X$ and a function $\chi$ with
+\[U=\Dm_b(X,\chi)+O(e^{-a't_*}),\qquad(X,\chi)=O(e^{-at_*})\quad\text{for late }t_* .\]
+Let $\Phi$ be the flow of $-X$ at time one. Then $\Phi^*g=g_b+\Le_Xg_b-\Le_Xg_b+O(e^{-a't_*}+e^{-2at_*})$, and $\Phi^*A=A_b+\iota_XF_b+d\chi-\Le_XA_b+O(\dots)$ is $A_b$ plus $d(\chi-\iota_XA_b)$ plus an error of the same size. We subtract this differential from the potential. The difference that remains is $O(e^{-a't_*}+e^{-2at_*})$ with $2a>1.6c$, so its rate is at least $\min(1.3c,\rho)$.
+
+After finitely many steps the rate is $\rho$. The number of steps, the lines and a decreasing sequence of intervals $J$ depend only on $b_0$, because $\alpha_{\rm in}$ does. So we can choose the neighbourhood of the data at the beginning such that $b$ is close enough to $b_0$ for all steps. At late times $\Phi$ maps each slab into the preceding one.
+\end{proof}
+
+\section{The strip: gauge and linear estimates}\label{sec:strip}
+From here to Section~\ref{sec:beyond} we prove Theorem~\ref{T3}. $b_0$, $N>2$, $\sigma\in(\frac52,N+\half)$ and $r_A$ are fixed, and constants may depend on them. We decompose tensors with respect to $dw,dq$ and the sphere: a symmetric tensor $h$ into the functions $h_{ww},h_{wq},h_{qq}$, the one-forms $h_{wA},h_{qA}$ and the tensor $h_{AB}$ on $S^2$, a covector $a$ into $a_w,a_q,a_A$. The \emph{weight} $j$ of a component is the number of its indices $q$ minus the number of its indices $w$. $\ang$ and $\Lang$ are the covariant derivative and the rough Laplacian of the round unit sphere on these components, $|\cdot|$ is the round metric, and $\widehat\nabla$ is $(\partial_s,D_q,\ang)$, the product connection.
+
+\subsection{A damped gauge}
+Let $(g,A)=(g_b+h,A_b+a)$ and $Y=(h,a)$. Put
+\begin{equation}\label{gauge}
+\begin{gathered}
+W_\nu=g_{\nu\lambda}g^{\alpha\beta}\bigl(\GG(g)-\GG(g_b)\bigr)^\lambda_{\alpha\beta},\qquad E_\nu=2h(\partial_q,\partial_\nu),\qquad Z=W+E,\\ z=g^{\alpha\beta}\nabla^{g_b}_\alpha a_\beta+2a(\partial_q).
+\end{gathered}
+\end{equation}
+Without the terms $2h(\partial_q,\cdot)$ and $2a(\partial_q)$, which contain no derivatives, this is the usual wave and Lorenz gauge, in the form of \cite[Section 6.2]{DA}. Instead of \eqref{EM} we solve
+\begin{equation}\label{gf}
+\mathrm{Ric}(g)-\Lambda g-2T=\half\Le_Zg,\qquad\nabla^\mu F_{\mu\nu}=-\partial_\nu z .
+\end{equation}
+This is a quasilinear system $g^{\alpha\beta}\partial_\alpha\partial_\beta Y=\mathcal Q(q,\theta,Y,\partial Y)$ with the same scalar principal part in all components, $\mathcal Q$ is smooth and at most quadratic in $\partial Y$, and $Y=0$ is a solution.
+
+\emph{The gauge conditions propagate.} Write the first equation as $\mathrm{Ric}-\half Rg+\Lambda g=2T+\half\Le_Zg-\half(\dv Z)g$ and take the divergence. With $dF=0$ one has $\nabla^\mu T_{\mu\nu}=F_\nu{}^\alpha\nabla^\mu F_{\mu\alpha}$, and $\nabla^\nu\nabla^\mu F_{\mu\nu}=0$. So
+\begin{equation}\label{prop}
+\Box z=0,\qquad\Box Z_\nu+\mathrm{Ric}_\nu{}^\mu Z_\mu=4F_\nu{}^\alpha\partial_\alpha z .
+\end{equation}
+Given geometric data $(h,K,E,B)$ on a spacelike surface, a potential with the right tangential derivatives, and any values there of lapse, shift and normal potential, the conditions $Z=0$, $z=0$ on the surface determine the normal derivatives of lapse, shift and normal potential. By the constraint equations then also the normal derivatives of $Z$ and $z$ vanish. By \eqref{prop} $Z=0$, $z=0$ in the domain of dependence, and \eqref{EM} holds there.
+
+\begin{lemma}\label{weights} The linearisation of \eqref{gf} at $Y=0$, for $b=b_0$, multiplied by $-2$ in the first row, is
+\begin{equation}\label{linear}
+P_{\rm lin}Y:=-2\partial_w\partial_qY-\partial_q(G\,\partial_qY)+r^{-2}\Lang Y-2\MM\,\partial_qY-R_0Y=0
+\end{equation}
+with $|R_0Y|\le C(|q||\partial_qY|+|\partial_wY|+|\ang Y|+|Y|)$ and a constant rotation invariant map $\MM$ of the fibres. Its diagonal entries are
+\begin{equation}\label{table}
+\begin{array}{c|ccccccccc}
+&h_{qq}&h_{qA}&h_{AB}&h_{wq}&h_{wA}&h_{ww}&a_q&a_A&a_w\\\hline
+\MM&0&0&0&-1&-1&-2&0&0&-1\\
+j&2&1&0&0&-1&-2&1&0&-1
+\end{array}
+\end{equation}
+and its other entries are, with $e_0=F_{qw}=Q$ at $q=0$ and $r=1$,
+\begin{equation}\label{rest}
+\begin{gathered}
+(\MM Y)_{h_{wq}}\ni-2e_0a_w,\qquad(\MM Y)_{h_{qA}}\ni-2e_0a_A,\qquad(\MM Y)_{h_{AB}}\ni-2e_0a_w\,(g_{S^2})_{AB},\\
+(\MM Y)_{a_q}\ni-\half e_0h_{wq}-\tfrac14e_0\,g_{S^2}^{AB}h_{AB},\qquad(\MM Y)_{a_A}\ni-\half e_0h_{wA}.
+\end{gathered}
+\end{equation}
+So a component is fed only by components of smaller weight. For every $\eps>0$ there is an inner product $\langle y,y\rangle=\sum c^{2j}|y_j|^2$ on the fibres, $c$ small and constant, $y_j$ the components of weight $j$, with $\langle\MM y,y\rangle\le\eps\langle y,y\rangle$.
+\end{lemma}
+\begin{proof} We compute the terms with one derivative $\partial_q$ at $q=0$; all other terms of order at most one, and the terms with a factor $q$, are in $R_0$.
+
+\emph{The wave operator.} On functions, $\Box=-2\partial_w\partial_q-\partial_q(G\partial_q)+r^{-2}\Lang-2\frac{r_q}r(\partial_w+G\partial_q)$. At $q=0$, where $G=0$, $G'=2$, we have $\nabla_{\partial_w}\partial_w=\partial_w$, $\nabla_{\partial_w}\partial_q=\nabla_{\partial_q}\partial_w=-\partial_q$, $\nabla_{\partial_w}\partial_A=0$, $\nabla_{\partial_q}\partial_q=0$, and the Christoffel symbols $\GG^q_{AB}$ vanish. So for a component $I$ of weight $j$ of a covariant tensor $(\nabla_wT)_I=\partial_wT_I+jT_I$, and for the tensor $\nabla T$ with the additional index $q$ the weight is $j+1$. Hence $-2\nabla^2_{wq}T$ contributes $-2(j+1)\partial_qT_I$, while $-\partial_q(G\partial_q)$ contains $-2\partial_q$. The terms $g^{qq}\nabla^2_{qq}$ and $g^{AB}\nabla^2_{AB}$ give nothing. So $\Box$ contributes the diagonal matrix with entries $j$ to $\MM$.
+
+\emph{The gauge terms.} We have $D\mathrm{Ric}(h)=-\half\Box h+\half\Le_{W(h)}g+$ (order $0$). So \eqref{gf} becomes $\Box h_{\mu\nu}+\nabla_\mu E_\nu+\nabla_\nu E_\mu+4\,\delta T_{\mu\nu}+\dots=0$ and $\Box a_\nu+\partial_\nu(2a_q)+\dots=0$. The derivatives $\partial_q$ in the gauge terms are $4\partial_qh_{qq}$ in the component $qq$, $2\partial_qh_{qA}$ in $qA$, $2\partial_qh_{wq}$ in $wq$, $2\partial_qa_q$ in $a_q$, and none elsewhere. As $-2\MM\partial_q$ they subtract $2,1,1$ and $1$ from the entries $2,1,0$ and $1$. This is \eqref{table}.
+
+\emph{The field.} At $q=0$ the only component of $F_0$ is $F_{qw}=e_0$, $F_q{}^q=-e_0$, $F_w{}^w=e_0$. In $\delta T_{\mu\nu}=\delta F_{\mu\alpha}F_\nu{}^\alpha+F_{\mu\alpha}\delta F_\nu{}^\alpha-\half g_{\mu\nu}F^{\alpha\beta}\delta F_{\alpha\beta}+\dots$ only $\delta F_{qw}=\partial_qa_w+\dots$ and $\delta F_{qA}=\partial_qa_A+\dots$ contain $\partial_q$, and $F^{\alpha\beta}\delta F_{\alpha\beta}=-2e_0\partial_qa_w$. This gives $e_0\partial_qa_A$ in $qA$; $2e_0\partial_qa_w-e_0\partial_qa_w=e_0\partial_qa_w$ in $wq$; $e_0\partial_qa_w(g_{S^2})_{AB}$ in $AB$; nothing in $qq,ww,wA$. In the Maxwell equation the change of the Christoffel symbols gives
+\[-V^\lambda F_{\lambda\nu}-F^{\alpha\lambda}\nabla_\alpha h_{\lambda\nu},\qquad V_\lambda=\nabla^\alpha h_{\alpha\lambda}-\half\partial_\lambda\tr h,\qquad F^{qw}=-e_0 .\]
+The second term contains $e_0\partial_qh_{w\nu}$. In the first one $V_w\ni-\partial_qh_{ww}$ and, since $\tr h=-2h_{wq}+g_{S^2}^{AB}h_{AB}$, $V_q\ni-\half\partial_qg_{S^2}^{AB}h_{AB}$. So we get $e_0\partial_qh_{wq}+\half e_0\partial_qg_{S^2}^{AB}h_{AB}$ for $\nu=q$, $e_0\partial_qh_{wA}$ for $\nu=A$, and $-e_0\partial_qh_{ww}+e_0\partial_qh_{ww}=0$ for $\nu=w$. Division by $-2$ gives \eqref{rest}.
+
+In the scaled components $c^jy_j$ an entry that feeds weight $j$ from weight $j'<j$ gets the factor $c^{j-j'}$, and the diagonal entries are $\le0$.
+\end{proof}
+The table \eqref{table} and the list \eqref{rest} were also computed by a program with exact arithmetic for two black holes, see Section~\ref{sec:num}. Without the damping terms the diagonal entry is $j$; then all that follows holds with $N>4$ in place of $N>2$.
+
+\subsection{The extended linear operator}
+Let $q_1\in(0,q_*/10)$ be small, in particular $4\kappa(b_0)q_1<r_A-r_-(b_0)$. Let $m(q)$ be smooth, $0\le m\le1$, $m=1$ for $q\ge-q_1/2$, $m=0$ for $q\le-q_1$. Let $\Gt=G$ for $q\ge-q_1$, and for $q\le-q_1$ let $0\le\Gt'\le2+\eps$ and $\Gt'=0$ for $q\le-2q_1$; then $\Gt\ge-5q_1$ for small $q_1$. Put $\rt=1+m(r^{-2}-1)$, so that $|\rt-1|\le Cq_1$ and $|\rt'|\le C$ for $q\le2q_1$, with $C$ independent of $q_1$. From now on $l:=\partial_s+\half\Gt n$. With $\psi:=nY$ and an integer $i\ge0$ let
+\begin{equation}\label{Pi}
+P_iY:=-2\,l\psi+(i+1)\Gt'\psi+2m\MM\psi+\rt\,\Lang Y-mR_0Y,\qquad P:=P_{i=0}.
+\end{equation}
+By \eqref{nl} $-2\partial_w\partial_qY-\partial_q(G\partial_qY)=-2\,l\psi+G'\psi$, so $P$ is the operator \eqref{linear} for $q\ge-q_1/2$. We have $[l,n]=\half\Gt'n$, hence $n\,lY=l\psi-\half\Gt'\psi$, and $P_iY=f$ is equivalent to each of
+\begin{align}
+2\,l\psi&=(i+1)\Gt'\psi+2m\MM\psi+\rt\Lang Y-mR_0Y-f,\label{first}\\
+2\,n(lY)&=i\,\Gt'\psi+2m\MM\psi+\rt\Lang Y-mR_0Y-f.\label{second}
+\end{align}
+For functions $\phi$
+\begin{equation}\label{div}
+l\phi=\partial_s\bigl((1+\half\Gt)\phi\bigr)-D_q(\half\Gt\phi)+\half\Gt'\phi,\qquad n\phi=\partial_s\phi-D_q\phi .
+\end{equation}
+Let $\Sigma_s$ be the slice of constant $s$, with the measure $dq\,d\sigma$, $d\sigma$ on the unit sphere.
+
+\begin{lemma}\label{L1} Let $i_0\ge0$. There is a number $C_*$, depending only on $i_0$, such that for every $\eps\in(0,\frac1{10})$ there are an inner product as in Lemma~\ref{weights}, numbers $K,\lambda\ge1$, $q_1$ with $\lambda q_1\le\eps/16$, and $C$ with the following property. Let $0\le i\le i_0$, let $Y$ be smooth, $Y=0$ for $q\ge\frac32q_1$, with compact support on each slice. With $\varpi(q)=e^{\lambda(q+2q_1)}$ for $q\ge-2q_1$ and $\varpi=1$ for $q\le-2q_1$ let
+\[\E(s)=\int_{\Sigma_s}(1+\half\Gt)|\psi|^2+\half\rt|\ang Y|^2+K\varpi\bigl(|lY|^2+\half(1+\half\Gt)\rt|\ang Y|^2\bigr).\]
+Then
+\begin{equation}\label{en1}
+\E'\le(2i+1+C_*\eps)\,\E+C\,\|P_iY\|_{L^2(\Sigma_s)}\,\E^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof} We write $f=P_iY$ and choose, in this order, $\eps$, the inner product, $K$, $\lambda$, $q_1$. $C$ may depend on the quantities already chosen, but where $q_1$ is made small $C$ does not depend on $q_1$. Let $1_m$ be the indicator function of $-q_1\le q\le\frac32q_1$, which contains the supports of $mY$ and of $\rt'Y$. Then $1\le\varpi\le2$ for $q\le\frac32q_1$. We have $\partial_wY=-\partial_sY=-(lY-\half\Gt\psi)$, so
+\begin{equation}\label{R0}
+m|R_0Y|\le Cq_1|\psi|+C\,1_m(|lY|+|\ang Y|+|Y|).
+\end{equation}
+
+(A) Multiply \eqref{first} by $\psi$. By \eqref{div} the integral of $2\langle l\psi,\psi\rangle=l|\psi|^2$ is $\partial_s\int(1+\half\Gt)|\psi|^2+\int\half\Gt'|\psi|^2$. Since $n$ commutes with $\ang$, the integral of $\rt\langle\Lang Y,nY\rangle$ is that of $-\half n(\rt|\ang Y|^2)+\half(n\rt)|\ang Y|^2$. So for the first two terms $\F$ of $\E$
+\[\F'=\int(i+\half)\Gt'|\psi|^2+2m\langle\MM\psi,\psi\rangle-\half\rt'|\ang Y|^2-\langle mR_0Y+f,\psi\rangle .\]
+For small $q_1$ we have $\Gt'\le2+\eps$ for $q\le2q_1$, and the first two terms are at most $(2i+1+(i+3)\eps)|\psi|^2$.
+
+(B) Multiply \eqref{second} by $\varpi\,lY$. $2\varpi\langle n(lY),lY\rangle=n(\varpi|lY|^2)+\varpi'|lY|^2$, and the integral of $\varpi\rt\langle\Lang Y,lY\rangle$ is that of $-\half l(\varpi\rt|\ang Y|^2)+\half l(\varpi\rt)|\ang Y|^2$ with $l(\varpi\rt)=-\half\Gt(\varpi\rt)'$. By \eqref{div}
+\begin{multline*}
+\frac d{ds}\int\varpi\bigl(|lY|^2+\half(1+\half\Gt)\rt|\ang Y|^2\bigr)=\int-\varpi'|lY|^2-\tfrac14(\varpi\Gt)'\rt|\ang Y|^2-\tfrac14\varpi\Gt\rt'|\ang Y|^2\\
++\varpi\langle i\Gt'\psi+2m\MM\psi-mR_0Y-f,\,lY\rangle .
+\end{multline*}
+For $q\ge-2q_1$ we have $\varpi'=\lambda\varpi$ and $(\varpi\Gt)'=\varpi(\Gt'+\lambda\Gt)$. For $-q_1\le q\le2q_1$ this is at least $\varpi(2-Cq_1-5\lambda q_1)\ge\varpi$. For $-2q_1\le q\le-q_1$ it is at least $-5\lambda q_1\varpi\ge-\eps\varpi$. For $q<-2q_1$ both $\varpi'$ and $(\varpi\Gt)'$ vanish, and so does $\Gt'$. The term with $\rt'$ is at most $Cq_1\varpi1_m|\ang Y|^2$.
+
+(C) $Y=0$ for $q\ge\frac32q_1$ and $D_qY=\partial_sY-\psi=lY-(1+\half\Gt)\psi$. So
+\[\int1_m|Y|^2\le Cq_1^2\int1_m\bigl(|\psi|^2+|lY|^2\bigr).\]
+
+Now add (A) and $K$ times (B). Let $1_2$ be the indicator function of $-2q_1\le q\le\frac32q_1$. By \eqref{R0} and the inequality of Cauchy and Schwarz the products are estimated as follows:
+\begin{align*}
+m|R_0Y||\psi|&\le(\eps+Cq_1)|\psi|^2+C1_m(|lY|^2+|\ang Y|^2+|Y|^2),\\
+K\varpi\bigl(i\Gt'+2m|\MM|\bigr)|\psi||lY|&\le\eps|\psi|^2+CK^2\,1_2|lY|^2,\\
+K\varpi m|R_0Y||lY|&\le(\eps+q_1)|\psi|^2+1_m(|\ang Y|^2+|Y|^2)+CK^2\,1_m|lY|^2 ;
+\end{align*}
+here $C$ depends on $\eps$ and the inner product. The coefficient of $|\ang Y|^2$ on $q\ge-q_1$ is then at most $C-K(\frac14-Cq_1)$ times a number near $1$; it is negative if $K$ is large. On $-2q_1\le q\le-q_1$ it is at most $\frac\eps4K\varpi\rt$, which is at most $\eps$ times the coefficient in $\E$. The coefficient of $|lY|^2$ on $q\ge-2q_1$ is at most $C+CK^2-K\lambda$, negative if $\lambda$ is large. The coefficient of $|\psi|^2$ is at most $2i+1+(i+6)\eps+Cq_1$; choose $q_1$ such that $Cq_1\le\eps$ and $\lambda q_1\le\eps/16$. As $1+\half\Gt\ge1-\frac52q_1$, this is at most $2i+1+C_*\eps$ times the coefficient in $\E$. The terms with $f$ give $C\|f\|\E^{1/2}$.
+\end{proof}
+The square root of $\E$ is equivalent to the $L^2$ norm of $(\partial_sY,D_qY,\ang Y)$, with constants that depend on $\eps$. No spectral information on the lower order terms has been used. From now on $\eps$ is fixed so small that
+\begin{equation}\label{epsk}
+\sigma-\half+C_*\eps<N,\qquad i_0=k-1,\quad k:=\min\{k'\in\mathbb N:\ k'>N+\half\}\ge3,
+\end{equation}
+where the constant $C_*$ is the largest one below, and the inner product, $K,\lambda,q_1$ are fixed accordingly.
+
+\subsection{Perturbed coefficients and higher derivatives}
+Write the system \eqref{gf} as $\NN_b(Y)=0$, normalised such that its linearisation at $b=b_0$, $Y=0$ is $P_{\rm lin}$ of \eqref{linear}, and put
+\begin{equation}\label{NN}
+\NN(Y):=PY+m\bigl(\NN_b(Y)-P_{\rm lin}Y\bigr)=PY+\gamma^{\alpha\beta}(q,\theta,Y)\widehat\nabla_\alpha\widehat\nabla_\beta Y+\mathcal B(q,\theta,Y,\widehat\nabla Y).
+\end{equation}
+Then $\NN=\NN_b$ for $q\ge-q_1/2$; $\NN$ is linear for $q\le-q_1$; $\gamma=m(g^{-1}-g_0^{-1})$ is $O(\eps_b+|Y|)$; $\mathcal B$ vanishes for $Y=0$, is at most quadratic in $\widehat\nabla Y$, and its derivatives with respect to $Y$, $\widehat\nabla Y$ are $O(\eps_b+|Y|+|\widehat\nabla Y|)$; similar bounds hold for the derivatives of $\gamma$, $\mathcal B$ in $q,\theta$. Rotation of the black hole enters only here, through $\eps_b$. Let $\Omega=(-q_1,2q_1)\times S^2$ and $|Y|_{1,\infty}(s)=\sup_\Omega(|Y|+|\widehat\nabla Y|)$.
+
+\begin{lemma}\label{Lk} There are $\eta_0>0$, $C$ such that the following holds for $Y$ with supports as in Lemma~\ref{L1}.
+\begin{enumerate}\itemsep1pt
+\item[(a)] Let $\gamma^{\alpha\beta}(s,q,\theta)$ be symmetric and $\mathcal B_1$ a linear operator of order at most $1$ with bounded coefficients, both supported in $q\ge-q_1$, with $\eta:=|\gamma|_{C^1}+|\mathcal B_1|_{C^0}\le\eta_0$, and let $0\le i\le k-1$. If $P_iY+\gamma^{\alpha\beta}\widehat\nabla_\alpha\widehat\nabla_\beta Y+\mathcal B_1Y=f$, there is $\E_\gamma$ with $|\E_\gamma-\E|\le C\eta\,\E$ and
+\[\E_\gamma'\le(2i+1+C_*\eps+C\eta)\,\E_\gamma+C\|f\|_{L^2(\Sigma_s)}\E_\gamma^{1/2}.\]
+\item[(b)] Let $\NN(Y)=f$ with $f$ smooth and supported in $\Omega$, and $|f|_k(s)=\sum_{|\nu|\le k-1}\sup_{\Sigma_s}|\widehat\nabla^\nu f|$. As long as $\eta:=\eps_b+|Y|_{1,\infty}+|f|_k\le\eta_0$ there is $\E_k$, equivalent to $\sum_{1\le|\nu|\le k}\|\widehat\nabla^\nu Y\|^2_{L^2(\Sigma_s)}$, with
+\[\E_k'\le(2k-1+C_*\eps)\,\E_k+C|f|_k\,\E_k^{1/2}.\]
+\end{enumerate}
+\end{lemma}
+\begin{proof} (a) In the proof of Lemma~\ref{L1} $f$ is replaced by $f-\gamma^{\alpha\beta}\widehat\nabla_\alpha\widehat\nabla_\beta Y-\mathcal B_1Y$. Let $\mathcal X$ be one of the multipliers $n$, $K\varpi l$. Then
+\[\gamma^{\alpha\beta}\langle\widehat\nabla_\alpha\widehat\nabla_\beta Y,\mathcal XY\rangle=\widehat\nabla_\alpha\bigl(\gamma^{\alpha\beta}\langle\widehat\nabla_\beta Y,\mathcal XY\rangle\bigr)-\half\mathcal X\bigl(\gamma^{\alpha\beta}\langle\widehat\nabla_\alpha Y,\widehat\nabla_\beta Y\rangle\bigr)+O(|\gamma|_{C^1})(|\widehat\nabla Y|^2+|Y|^2).\]
+After integration over the slice only $\partial_s$ of a density of size $O(|\gamma||\widehat\nabla Y|^2)$ remains, and terms bounded by $C\eta\E$; on the support of $\gamma$ the term $|Y|^2$ is controlled by (C). Subtract the density from $\E$.
+
+(b) Let $X^\iota$ be a product of $|\iota|$ operators from $\partial_s$ and the Lie derivatives along the rotations, and $Y_{i\iota}=n^iX^\iota Y$, $i+|\iota|\le k-1$. The operators $P_i$ are invariant under $s$-translations and rotations, so $X^\iota$ commutes with them and with $n$. From $n\,l=l\,n-\half\Gt'n$,
+\[n\,P_iU=P_{i+1}(nU)+(\text{terms with a derivative of a coefficient}),\]
+and the last terms contain only first derivatives of $U$ and $\rt'\Lang U$, that is, first derivatives of $U$ and of $X^\iota U$ with $|\iota|=1$, and $mU$. So $n^iX^\iota PY=P_iY_{i\iota}+r_{i\iota}$, where $\|r_{i\iota}\|_{L^2(\Sigma_s)}\le C\sum\E[Y_{i'\iota'}]^{1/2}$ over $i'<i$, $i'+|\iota'|\le i+|\iota|$.
+
+\emph{The nonlinear terms.} Let $U=(Y,\widehat\nabla Y)$ and let $\overline\nabla=(D_q,\ang)$ be the derivatives along the slices. By the equation $\partial_s^2Y$ is a smooth function of $q,\theta,U,f$ plus a smooth function of $q,\theta,U$ times $\overline\nabla U$; the coefficient of $\partial_s^2Y$ in $\NN$ is near $-2$. By induction every derivative $\widehat\nabla^\nu U$, $|\nu|\le k-1$, is a sum of terms $\mathcal H\cdot\overline\nabla^{\nu_1}U\cdots\overline\nabla^{\nu_p}U$ and of the same terms with at least one factor $\widehat\nabla^{\nu_0}f$, where $\mathcal H$ is a smooth function of $q,\theta,U,f$, all $|\nu_j|\ge1$ and $\sum|\nu_j|\le|\nu|$. By the inequality of Gagliardo and Nirenberg on $\Omega$
+\[\|\overline\nabla^{\nu_1}U\cdots\overline\nabla^{\nu_p}U\|_{L^2(\Omega)}\le C\|U\|_{L^\infty(\Omega)}^{p-1}\|U\|_{H^{k-1}(\Omega)},\qquad\textstyle\sum|\nu_j|\le k-1 .\]
+In $n^iX^\iota(\gamma^{\alpha\beta}\widehat\nabla_\alpha\widehat\nabla_\beta Y+\mathcal B)-\gamma^{\alpha\beta}\widehat\nabla_\alpha\widehat\nabla_\beta Y_{i\iota}$ at least one derivative falls on $\gamma$, or the term comes from $\mathcal B$ or from a commutator of $\widehat\nabla$ with rotations. In each term there are at most $k-1$ derivatives on factors $U$, and either a factor $\eps_b$ or $U$ in $L^\infty$, or a derivative of $f$. So its $L^2$ norm is at most $C\eta\|U\|_{H^{k-1}(\Omega)}+C|f|_k$. Further $\|U\|_{H^{k-1}(\Omega)}\le C(\sum\E[Y_{i\iota}])^{1/2}$, because $D_q=\partial_s-n$ and by (C).
+
+Now apply (a) to each $Y_{i\iota}$, with $\gamma=\gamma(q,\theta,Y)$, and put $\E_k=\sum c_i\E_\gamma[Y_{i\iota}]$ with $c_0\gg c_1\gg\dots\gg c_{k-1}>0$. The terms $r_{i\iota}$ couple $i$ only to $i'<i$, and $C\,\E[Y_{i\iota}]^{1/2}\E[Y_{i'\iota'}]^{1/2}\le\eps\,\E[Y_{i\iota}]+C\eps^{-1}\E[Y_{i'\iota'}]$; so they cost $C_*\eps\,\E_k$ if $c_i/c_{i'}$ is small enough. The largest rate is that of $i=k-1$, which is $2k-1$. Take $\eta_0$ so small that the terms $C\eta\E_k$ are at most $\eps\E_k$.
+\end{proof}
+So the square root of the energy with $k$ derivatives grows at most like $e^{(k-\frac12+C_*\eps)s}$: this is the blue shift, $e^s$ for each transversal derivative, and $e^{-s/2}$ because a slice of fixed width in $q$ has to be compared with a slice of fixed width in $V$.
+
+\section{The solution in the strip}\label{sec:sol}
+\subsection{From $r=r_A$ to the strip}\label{sec:to}
+Let $(g,F)$ be as in Theorem~\ref{T3}. On the late part of the spacelike surface $\{r=r_A\}$ we take the geometric data $(h,K,E,B)$ and the tangential part of $A$, give the metric the lapse and shift of $g_b$ and $a$ the normal component $0$, and choose the normal derivatives such that $Z=0$ and $z=0$, see Section~\ref{sec:strip}. The terms $2h(\partial_q,\cdot)$, $2a(\partial_q)$ contain no derivatives, so all data for $Y$ are $O(e^{-N\kappa(b)u})=O(e^{-Nw})$ with all derivatives. We solve \eqref{gf} with these data. The solution is, up to a change of coordinates, a part of the development of the given data. So the gauge is changed at the surface $r=r_A$; the damped gauge is not used outside the black hole.
+
+Between $r=r_A$ and $q=\half q_1$ the function $-r$ is a time function for $g_b$ with a bounded range, and $g_b$, $A_b$ do not depend on $u$. The usual energy estimates for \eqref{gf} on translates of one domain, of unit length in $u$, therefore give a smooth solution $Y_{\rm true}$ for late $u$, with $Z=0$, $z=0$, and for some $s_1$
+\begin{equation}\label{true}
+Y_{\rm true}=O(e^{Ns})\quad\text{with all derivatives, for }s\le s_1,\ \half q_1\le q\le2q_1 ;
+\end{equation}
+note that $N\kappa(b)u=Nw=-N(s+q)$. This is \cite[Section 6.3]{DA} in another gauge.
+
+\subsection{A problem with a source, switched on late}
+The cut-off, the source and the start with vanishing data at an early time are taken from the proof of \cite[Lemma 6.1]{DA}. Let $\chi(q)$ be smooth, $\chi=1$ for $q\le1.2\,q_1$ and $\chi=0$ for $q\ge1.5\,q_1$. Put $Y_+=\chi Y_{\rm true}$ and
+\[\mathcal J=\NN(Y_+)\ \text{ for }q\ge q_1,\qquad\mathcal J=0\ \text{ for }q\le q_1 .\]
+As $\NN=\NN_b$ and $\NN_b(Y_{\rm true})=0$ there, $\mathcal J$ is smooth, supported in $1.2\,q_1\le q\le1.5\,q_1$, and $O(e^{Ns})$ with all derivatives. Let $\tau$ be smooth, $\tau(s)=0$ for $s\le0$, $\tau(s)=1$ for $s\ge1$, and $\tau_j(s)=\tau(s+j)$. For integers $j$ let $Y_j$ be the solution of
+\begin{equation}\label{Yj}
+\NN(Y_j)=\tau_j\mathcal J,\qquad Y_j=0\ \text{ for }s\le-j .
+\end{equation}
+For $\frac12q_1\le q\le2q_1$ the coordinate $q$ decreases along future directed causal curves, with $dq/ds\le-cq_1$. So we can solve \eqref{Yj} in $q<2q_1$ with vanishing Cauchy data on the two spacelike surfaces $s=-j$ and $q=2q_1$; the solution vanishes for $q\ge1.5\,q_1$. It has compact support on every slice, because the speeds are bounded. It is smooth and exists as long as $|Y_j|_{1,\infty}$ stays small; this is the usual criterion for the continuation of solutions of quasilinear wave equations.
+
+\begin{proposition}\label{Psol} There are $\eps_0>0$, $s_0$ and $C$ such that for $\eps_b\le\eps_0$ and all $j>-s_0$ the $Y_j$ exist for $s\le s_0$ and
+\begin{equation}\label{bound}
+\|Y_j(s)\|_{H^\sigma(\Omega)}+\|\partial_sY_j(s)\|_{H^{\sigma-1}(\Omega)}\le C\,e^{Ns},\qquad\Omega=(-q_1,2q_1)\times S^2 .
+\end{equation}
+For $j\to\infty$ they converge in this norm, uniformly for $s$ in compact sets, to a solution $Y$ of $\NN(Y)=\mathcal J$, and $Y=Y_+$ for $q\ge q_1$.
+\end{proposition}
+\begin{proof} Fix $j_0$ and let $s^*\le s_0$ be the largest number such that for all $j\le j_0$ the $Y_j$ exist for $s<s^*$ and the left side of \eqref{bound} is at most $e^{Ns/2}$. As $\sigma>\frac52$, the inequalities of Sobolev on the three-dimensional $\Omega$ give for $s<s^*$
+\begin{equation}\label{sob}
+|Y_j|_{1,\infty}+\|\widehat\nabla{}^2Y_j\|_{L^3(\Omega)}\le C e^{Ns/2};
+\end{equation}
+for $\partial_s^2Y_j$ use the equation. If $s_0$ is sufficiently negative and $\eps_0$ small, the hypotheses of Lemma~\ref{Lk} hold.
+
+(i) \emph{Level $k$.} By \eqref{epsk} $k-\half>N$, and $Y_j=0$ at $s=-j$. Lemma~\ref{Lk}(b) gives
+\[\E_k[Y_j](s)^{1/2}\le C\int_{-j}^se^{(k-\frac12+C_*\eps)(s-t)}e^{Nt}dt\le C\,e^{(k-\frac12+C_*\eps)(s+j)}e^{-Nj}.\]
+This may be large; it is only used in (iii).
+
+(ii) \emph{Level $1$ for the differences.} $D_j=Y_{j+1}-Y_j$ satisfies
+\[PD_j+\gamma(Y_{j+1})^{\alpha\beta}\widehat\nabla_\alpha\widehat\nabla_\beta D_j+\mathcal B_1D_j=(\tau_{j+1}-\tau_j)\mathcal J-\bigl(\gamma(Y_{j+1})-\gamma(Y_j)\bigr)^{\alpha\beta}\widehat\nabla_\alpha\widehat\nabla_\beta Y_j\]
+with a linear operator $\mathcal B_1$ whose coefficients are $O(\eps_b+e^{Ns/2})$. The last term is at most $C\|D_j\|_{L^6(\Omega)}\|\widehat\nabla{}^2Y_j\|_{L^3(\Omega)}\le Ce^{Ns/2}\E[D_j]^{1/2}$ in $L^2$, since $H^1(\Omega)\subset L^6(\Omega)$ and $D_j=0$ for $q\ge1.5\,q_1$. For negative $s_0$ its contribution $Ce^{Ns/2}\E[D_j]$ is absorbed in the term with $C_*\eps$. The first term is $O(e^{-Nj})$ and vanishes unless $-j-1\le s\le-j+1$. So Lemma~\ref{Lk}(a) with $i=0$ gives $D_j=0$ for $s\le-j-1$ and
+\[\E[D_j](s)^{1/2}\le C\,e^{(\frac12+C_*\eps)(s+j)}e^{-Nj},\qquad s\ge-j-1 .\]
+
+(iii) \emph{Interpolation.} By (i) for $Y_j$ and $Y_{j+1}$ the norm of $(D_j,\partial_sD_j)$ in $H^k\times H^{k-1}(\Omega)$ is at most $C e^{(k-\frac12+C_*\eps)(s+j)}e^{-Nj}$. The exponents in (i) and (ii) are $\text{level}-\half+C_*\eps$, linear in the level, and $1<\sigma<k$. So
+\[\|D_j(s)\|_{H^\sigma(\Omega)}+\|\partial_sD_j(s)\|_{H^{\sigma-1}(\Omega)}\le C\,e^{(\sigma-\frac12+C_*\eps)(s+j)}e^{-Nj},\qquad s\ge-j-1 .\]
+
+(iv) \emph{Sum.} For given $s$ let $i$ be the integer with $-i-1<s\le-i$. Then $Y_i(s)=0$, and for $j>i$ we have $Y_j(s)=\sum_{p=i}^{j-1}D_p(s)$, while $Y_j(s)=0$ for $j\le i$. Put $\omega_0=N-\sigma+\half-C_*\eps>0$, see \eqref{epsk}. The norm of $Y_j(s)$ is at most
+\[C\,e^{(\sigma-\frac12+C_*\eps)s}\sum_{p\ge i}e^{-\omega_0p}\le C'e^{(\sigma-\frac12+C_*\eps)s}e^{-\omega_0i}\le C''e^{Ns},\]
+since $i>-s-1$. The constant $C''$ does not depend on $j_0$, $s^*$. For $s_0$ sufficiently negative $C''e^{Ns}\le\half e^{Ns/2}$ for $s\le s_0$, so $s^*=s_0$ by continuity. The sum also shows the convergence. In the limit \eqref{Yj} becomes $\NN(Y)=\mathcal J$.
+
+(v) \emph{Agreement.} For $q\ge q_1$, $s\ge-j+1$ both $Y_j$ and $Y_+$ solve $\NN(\cdot)=\mathcal J$, and both vanish for $q\ge1.5\,q_1$. Along a past directed causal curve that starts at a point with $q\ge q_1$ the coordinate $q$ increases with speed at least $cq_1$ and reaches $1.5\,q_1$ within a time $C(q_1)$. By uniqueness $Y_j=Y_+$ for $q\ge q_1$, $s\ge-j+1+C(q_1)$.
+\end{proof}
+So the number $2$ in the theorem comes from $N>\sigma-\half$ and $\sigma>\frac52$ and from nothing else. By (v) no information is lost if the source is switched on late. From \eqref{bound} and $\delta<\min(1,\sigma-\frac52)$ we get $Y\in C^{1,\delta}$, with norm $O(e^{Ns})$ on unit intervals of $s$: $\widehat\nabla Y$ is a bounded function of $s$ with values in $H^{\sigma-1}(\Omega)\subset C^{0,\delta}$, and its H\"older continuity in $s$ follows by interpolation with its $s$-derivative in $H^{\sigma-2}(\Omega)$. If $\sigma>k_0+\frac32$ for an integer $k_0$, then $Y\in C^{k_0}$.
+
+\section{The boundary of the development}\label{sec:bd}
+Let $g=g_b+h$, $(h,a)=Y$ for $q\le q_1$, and $(h,a)=Y_{\rm true}$ for $q\ge q_1$; both agree for $q_1\le q\le1.2\,q_1$. For $q<-\half q_1$ we let $g$ be the metric whose inverse is the principal part of $\NN(Y)$; it is only used to speak of causal curves. Below $q=q_1$ the function $Y$ is determined by the data only as far as causal curves from $q=q_1$ reach. We now find this region. A \emph{past curve} from a point $x$ is a past directed causal curve for $g$ from $x$ without past end point in $\{s<s_0\}$. All causal curves are parametrised by $s$; their speeds are bounded. We use two facts.
+
+(F1) Let $H(x)$ be the largest value of $dq/ds$ for future causal vectors at $x$, and $H_b$ the same for $g_b$. As $q=0$ is null for $g_b$, $H_b=0$ there. For $g_0$ one finds $H=-G/(2+G)$, with derivative $-1$ at $q=0$. So $|\partial_qH_b+1|\le\eps$ for $|q|\le2q_1$, if $q_1$ and $\eps_b$ are small, and $|H-H_b|\le C_1e^{Ns}$. For $q\le-\half q_1$ we have $H\ge cq_1$.
+
+(F2) Let $X=\partial_s+q'D_q+\vartheta'$, $\vartheta'$ tangent to $S^2$, be future causal for $g$ at a point with $|q|\le\half q_1$. Then $q'\le-c_2|\vartheta'|^2+C(|q|+e^{Ns})$. Indeed, $X=(1+q')\partial_s+q'\partial_q+\vartheta'$, and $\partial_s=-\partial_w$ is at $q=0$ lightlike for $g_b$ and orthogonal to $\vartheta'$, with $g_b(\partial_s,\partial_q)=1+O(\eps_b)$. So $2q'(1+q')+|\vartheta'|^2\le C\eps_b(|q'|+|\vartheta'|^2)+C(|q|+e^{Ns})$, which gives the claim for $q'\ge-\half$; for $q'<-\half$ it is clear if $c_2$ is small, since $|\vartheta'|$ is bounded.
+
+Let $\B$ be the set of points with $q\le q_1$, $s<s_0$, from which some past curve never reaches $q=q_1$, and $\U$ the set of all other points with $q\le q_1$, $s<s_0$.
+\begin{proposition}\label{Pbd}
+\begin{enumerate}\itemsep1pt
+\item[(a)] Future directed causal curves from points of $\B$ stay in $\B$; in $\{q\le q_1\}$ past directed ones from points of $\U$ stay in $\U$. $\B$ is closed.
+\item[(b)] There is $C_0$ such that points with $C_0e^{Ns}<q\le q_1$ are in $\U$ and points with $q<-C_0e^{Ns}$ in $\B$.
+\item[(c)] In $\U$ the fields are smooth, $Z=0$, $z=0$, and $(g,F)$ solves \eqref{EM}. Every past curve from a point of $\U$ reaches $q=q_1$.
+\item[(d)] For every $\zeta\in(0,\frac14)$, if $s_0$ is sufficiently negative, there is a function $\beta(s,\theta)$, locally Lipschitz with constant $\zeta$, with $|\beta|\le C_0e^{Ns}$, $\U=\{\beta<q\le q_1\}$ and $\B=\{q\le\beta\}$. Through each point $p$ of $q=\beta$ there is a past curve that stays in this hypersurface, and the hypersurface is null wherever $\beta$ is differentiable.
+\end{enumerate}
+\end{proposition}
+\begin{proof} (a) A past curve from a point to the future of $x$ can go through $x$, and near $q=q_1$ the coordinate $q$ decreases along future causal curves. Let $x_n\to x$, $x_n\in\B$. By the limit curve theorem a sequence of past curves in $\{q<q_1\}$ from $x_n$ has a limit curve from $x$ in $\{q\le q_1\}$. It cannot reach $q=q_1$, since it would have larger $q$ before.
+
+(b) Let $x$ have $C_0e^{Ns}<q(x)\le q_1$, and let $s<s(x)$ run to the past along a causal curve from $x$. By (F1) $dq/ds\le-(1-\eps)q+C_1e^{Ns}$ as long as $0\le q\le q_1$. So $\frac d{ds}(q\,e^{(1-\eps)s})\le C_1e^{(N+1-\eps)s}$, and with $C_0=2C_1$
+\[q(s)\,e^{(1-\eps)s}\ge q(x)e^{(1-\eps)s(x)}-C_1e^{(N+1-\eps)s(x)}\ge\half q(x)e^{(1-\eps)s(x)} .\]
+Hence $q$ stays positive and reaches $q_1$. Now let $q(x)<-C_0e^{Ns(x)}$. Follow backwards an integral curve of the continuous field of those causal vectors for which $dq/ds=H$. For $-\half q_1\le q\le0$ we have $H\ge(1-\eps)|q|-C_1e^{Ns}$, and the same calculation for $-q$ shows that $q$ stays negative. For $q<-\half q_1$ it decreases backwards, since $H>0$. So this past curve never reaches $q_1$.
+
+(c) If there were past curves from $x\in\U$ that reach $q=q_1$ at arbitrarily early $s$, a limit curve would never reach it. So the past curves from $x$, up to $q=q_1$, fill a compact set, and $x$ is in the domain of dependence of a compact part of the spacelike surface $q=q_1$. For large $j$ we have $Y=Y_j$ near this part, by (v) in the proof of Proposition~\ref{Psol}, and by uniqueness $Y=Y_j$ near $x$. So $Y$ is smooth there. By (b) $\U\subset\{q>-\half q_1\}$, so $\NN=\NN_b$, and $Z=0$, $z=0$ by \eqref{prop}.
+
+(d) Let $p$ be in the boundary $\partial\U$, relative to $\{q<q_1\}$. We write $s_p=s(p)$, $\nu_p=e^{Ns_p}$. By (a) $p\in\B$, and by (b) $|q|\le C_0e^{Ns}$ on $\partial\U$. Near $p$ we use coordinates $(s,q,\vartheta)$ with normal coordinates $\vartheta$ on $S^2$ at the angle of $p$, and add vectors in these coordinates. In them $g$ is bounded in $C^1$, uniformly in $p$. The field $T=\partial_s-\half D_q$ is timelike, with $g(T,X)\le-c_1<0$ for all future causal $X$ with $ds(X)=1$ at points with $|q|\le\half q_1$ (and similarly for more negative $q$). The end point of a timelike curve that starts in $\B$ is an interior point of $\B$, because it can be varied.
+
+\emph{Step 1: a causal curve in the boundary.} As $p\in\B$, there is a past curve $c$ from $p$ that never reaches $q=q_1$, and all its points are in $\B$. Suppose that $c(s')$ is an interior point of $\B$ for some $s'<s_p$. We may assume that $s'$ is close to $s_p$: otherwise replace $p$ by the first point of $c$ after $c(s')$ that is not an interior point of $\B$, and then $s'$ by a later value. Consider for small $\nu>0$, $s'\le s\le s_p$, the curve $\bar c(s)=c(s)-\nu(e^{C_3(s_p-s)}-1)T$. The metric changes by at most $C\nu(e^{C_3(s_p-s)}-1)$ between $c(s)$ and $\bar c(s)$, so
+\[g(\bar c',\bar c')\le C\nu(e^{C_3(s_p-s)}-1)-2c_1\nu C_3e^{C_3(s_p-s)}+O(\nu^2)<0\]
+if $C_3$ is large and then $\nu$ small. So $p$ is the end point of a timelike curve that starts in $\B$, and an interior point of $\B$: a contradiction. Hence $c$ stays in $\partial\U$.
+
+\emph{Step 2: $c$ is almost tangent to $\partial_s$.} On $c$ we have $|q|\le C_0e^{Ns}$, and by (F2) $q'\le-c_2|\vartheta'|^2+C\nu_p$ on $[s_p-1,s_p]$. The integral of $q'$ over this interval is at least $-2C_0\nu_p$. So
+\begin{equation}\label{L2small}
+\int_{s_p-1}^{s_p}|\vartheta'|^2+|q'|\,ds\le C\nu_p .
+\end{equation}
+
+\emph{Step 3: a wide cone of points in $\B$.} We claim: if $s_0$ is sufficiently negative there is $r_0>0$, depending on $\zeta$ but not on $p$, such that for every $y$ with $0<|y|\le r_0$ and $y^q\le-\zeta|y|$ the point $p+y$ is an interior point of $\B$.
+
+Let $t=\zeta/C_5$ and let $\mathfrak b$ be the set of all $s\in[s_p-t,s_p]$ with $|q'|+|\vartheta'|>\zeta/C_5$ on $c$. By \eqref{L2small} its measure is at most $C C_5^2\zeta^{-2}\nu_p$. Let $\varphi,\chi$ vanish at $s=s_p-t$ and
+\[\varphi'=(t-|\mathfrak b|)^{-1},\ \chi'=0\ \text{ outside }\mathfrak b,\qquad\varphi'=0,\ \chi'=C_4\ \text{ on }\mathfrak b .\]
+Then $\varphi(s_p)=1$ and $\chi(s_p)=C_4|\mathfrak b|$ is as small as we like, compared with $\zeta$, for negative $s_0$. Put $x=y-|y|\chi(s_p)T$; then $x^q\le-\half\zeta|y|$ and $|x|\le2|y|$. The curve $\tilde c=c+\varphi x+|y|\chi T$ goes from $c(s_p-t)\in\B$ to $p+y$. With $X=c'$, $g(X,X)\le0$, and the bound for $g$ in $C^1$,
+\[g(\tilde c',\tilde c')\le C_6|y|+2\varphi'g(x,X)+2|y|\chi'g(T,X)+C(\varphi'+\chi')^2|y|^2,\]
+all metrics at $\tilde c(s)$. On $\mathfrak b$ this is at most $C_6|y|-2c_1C_4|y|+CC_4^2|y|^2<0$ for $C_4=C_6/c_1$ and $r_0$ small. Outside $\mathfrak b$ we have $X=\partial_s+O(\zeta/C_5)$. At $q=0$ $g_b(x,\partial_s)=x^qg_b(\partial_q,\partial_s)$, because $x=(x^s+x^q)\partial_s+x^q\partial_q+x^\vartheta$ and $\partial_s$ is orthogonal to $\partial_s$ and $x^\vartheta$. So
+\[g(x,X)\le(1-C\eps_b)x^q+C(\zeta/C_5+\nu_p+r_0)|y|\le-\tfrac18\zeta|y|\]
+if $C_5$ is large and $\nu_p,r_0\le c\,\zeta$. Since $\varphi'\ge1/t=C_5/\zeta$ and $\varphi'\le2/t$, we get $g(\tilde c',\tilde c')\le C_6|y|-\frac14C_5|y|+C C_5^2\zeta^{-2}|y|^2<0$ for $C_5>8C_6$ and $r_0\le c\,\zeta^2$. So $\tilde c$ is timelike, and the claim follows.
+
+\emph{Step 4: the graph.} Let $p,p'\in\partial\U$ with $0<|p'-p|\le\half r_0$. As $p'$ is not in the interior of $\B$, Step 3 gives $q(p')-q(p)>-\zeta|p'-p|$, and with $p,p'$ exchanged $|q(p')-q(p)|\le2\zeta|p'-p|$; the factor $2$ allows for the change of the coordinates $\vartheta$. So, if $s_0$ is so negative that $2C_0e^{Ns_0}\le\half r_0$, a line $\{(s,\theta)=\text{const}\}$ contains at most one point of $\partial\U$. By (b) it contains points of $\U$ and interior points of $\B$, hence exactly one point $q=\beta(s,\theta)$, the points above it are in $\U$ and those below it in the interior of $\B$. The Lipschitz constant is at most $2\zeta/(1-2\zeta)$; rename $\zeta$.
+
+At a point $p$ where $\beta$ is differentiable the tangent plane contains no timelike vector, because otherwise a point of $\partial\U$ would be in the timelike future of $p$ or conversely, and so in the interior of $\B$. It contains a limit of the vectors $(c(s)-p)/(s-s_p)$, $s\to s_p$, which is causal. So it is null.
+\end{proof}
+For $C^{1,\delta}$ metrics the function $\beta$ is not obtained from the equation $\partial_s\beta=H$ by the method of characteristics as in \cite[Lemma 6.2]{DA}; the proof above needs only a bound for $g$ in $C^1$. We fix $s_0$ such that $\beta$ is Lipschitz with a small constant $\zeta_0$, to be chosen in the next section. Part (a) of Theorem~\ref{T3} is proved, and (b) is Proposition~\ref{Psol}.
+
+\section{Solutions beyond the boundary}\label{sec:beyond}
+For $q<\beta$ the function $Y$ solves only the gauge fixed equations. Following the idea of \cite[Section 7]{DA} we change the data on a spacelike surface on the side $q<\beta$ such that the constraints hold there. In \cite{DA} the constraints are treated as evolution equations in a spatial direction, which costs about ten derivatives. We use solution operators with supports in a cone; they lose no derivatives.
+
+\begin{proposition}\label{Pbeyond} Let $y_0$ be a point of $q=\beta$ and $\mathcal V$ a neighbourhood of $y_0$. There are a point $y_1\in\mathcal V$ of $q=\beta$, an open ball $B\subset\mathcal V$ around $y_1$ and a solution $(g',F')$, $F'=dA'$, of \eqref{EM} on $B$, where $g'$ and $A'$ are continuous in $s$ with values in $H^\sigma$, with $s$-derivatives in $H^{\sigma-1}$, that agrees with $(g,F)$ on $B\cap\U$.
+\end{proposition}
+\begin{proof} \emph{Step 1: the surface.} Let $S$ be a neighbourhood of $y_0$ in $\{s=s(y_0)\}$. It is spacelike, and $Y$ induces on it a metric $h\in H^\sigma$, $K,E\in H^{\sigma-1}$ and a closed $2$-form $B\in H^{\sigma-1}$, the last one from the tangential part of $A$, which will not be changed. Since $\sigma-1>\frac32$, $H^{\sigma-1}$ is an algebra in dimension $3$ and acts by multiplication on $H^{\sigma-2}$. The constraint map
+\begin{equation}\label{Phi}
+\Phi(h,K,E)=\bigl(R(h)+(\tr K)^2-|K|^2-2\Lambda-2|E|^2-2|B|^2,\ \dv_hK-d\tr K-2\,E\times B,\ \dv_hE\bigr)
+\end{equation}
+gives $e:=\Phi(h,K,E)\in H^{\sigma-2}$, and $e=0$ on $S\cap\U$, by Proposition~\ref{Pbd}(c). (The sign of $E\times B$ depends on the orientation and plays no role.)
+
+Take coordinates $x$ on $S$ with $x=0$ at $y_0$, $h(0)=\delta$, that are linear in $q$ and in normal coordinates of the sphere, and put $x=\lambda y$, $\lambda>0$ small. The scaled fields $h(\lambda y)$, $\lambda K(\lambda y)$, $\lambda E(\lambda y)$, $\lambda B(\lambda y)$ and the constant $\lambda^2\Lambda$ satisfy the same relations with $\lambda^2e(\lambda y)$. On the ball $|y|<2$ the norms of
+\[h(\lambda y)-\delta\ \text{in }H^\sigma,\quad\lambda K,\lambda E,\lambda B\ \text{in }H^{\sigma-1},\quad\lambda^2e\ \text{in }H^{\sigma-2}\]
+tend to $0$ for $\lambda\to0$: the lowest order parts are $O(\lambda)$, because $h$ is Lipschitz, $K,E,B$ are bounded and $e\in L^3$, and the homogeneous seminorms of highest order are $O(\lambda^{\sigma-3/2})$. We fix a small $\lambda$ below and keep the notation $h,K,E,B,e$ for the scaled fields.
+
+\emph{Step 2: solution operators.} Let $f$, $f_j$ have compact support in $\R^3$, let $v$ be a unit vector and
+\[I_vf(y)=\int_0^\infty f(y-tv)\,dt,\qquad J_vf(y)=\int_0^\infty t\,f(y-tv)\,dt .\]
+Then $(v\cdot\partial)I_vf=f$ and $(v\cdot\partial)J_vf=I_vf$. Put
+\begin{equation}\label{ops}
+\begin{gathered}
+E^i=v^iI_vf,\qquad\tilde k^{ij}=v^iv^jJ_vf,\quad k=\tilde k-\half(\tr\tilde k)\delta,\\
+\pi^{ij}=v^iI_vf^j+\half\partial_m\bigl(-U^{mij}+U^{imj}+U^{jmi}\bigr),\qquad U^{mij}=v^mJ_v(v^if^j-v^jf^i).
+\end{gathered}
+\end{equation}
+Then $\partial_iE^i=f$. $\partial_i\partial_j\tilde k^{ij}=f$ and therefore $\partial_i\partial_jk^{ij}-\Delta\tr k=f$. The bracket in the formula for $\pi$ is antisymmetric in $m,i$, so $\partial_i\pi^{ij}=f^j$. Its part that is antisymmetric in $i,j$ is $-U^{mij}$, and $\partial_mU^{mij}=I_v(v^if^j-v^jf^i)$; so $\pi$ is symmetric. If $K=\pi-\half(\tr\pi)\delta$, then $K-(\tr K)\delta=\pi$. So $(k,K,E)$ solve the linearisation at $(\delta,0,0)$, $B=0$, $\Lambda=0$, of the three constraints with given right sides (with different functions $f$ in the first and the third one).
+
+Now take the average over $v$ with a smooth weight of integral $1$ that is supported in a small cap of the unit sphere. The operators become convolutions with kernels that are smooth away from $0$ and homogeneous of degree $-2$ for $I_v$ and $-1$ for $J_v$. So they gain one, respectively two derivatives in the local Sobolev spaces. They are the operators of Mao and Tao \cite{MT} and of \cite[Lemma 2.5]{MOT}. Let $\Phi_0'$ be the linearisation above and $\mathsf S$ the resulting right inverse. $\mathsf S$ maps functions in $H^{\sigma-2}$ supported in $|y|\le2$ to $\mathcal X=H^\sigma\times H^{\sigma-1}\times H^{\sigma-1}$ on $|y|<2$, $\Phi_0'\mathsf Sf=f$, and $\mathsf Sf$ is supported in $\operatorname{supp}f+\{tv:t\ge0,\ v\text{ in the cap}\}$.
+
+Let the cap be centred at the direction of $-D_q$. Extend $\beta(s(y_0),\cdot)$ from a neighbourhood of the angle of $y_0$ to all values of the coordinates with the same Lipschitz constant $\zeta_0$, and let $\mathcal K$ be the closed set below its graph. If the cap is small and then $\zeta_0$ is small, $\mathcal K+\{tv\}\subset\mathcal K$. The choice of the cap and of $\zeta_0$ does not depend on $y_0$. As $e=0$ outside $\mathcal K$, $\mathsf S$ maps functions supported in $\mathcal K$ to such functions.
+
+\emph{Step 3: the correction.} We look for $c=(k,K',E')\in\mathcal X$, supported in $\mathcal K$, with $\Phi((h,K,E)+c)=0$ for $|y|<1$; in $\Phi$ a change $k$ of $h$ with lower indices is meant. Write
+\[\Phi((h,K,E)+c)=e+\Phi_0'c+\mathcal Q(c).\]
+$\mathcal Q(c)$ is a local differential expression that vanishes where $c$ vanishes. Each term contains, besides one factor from $c$, a factor from $h-\delta,K,E,B$ or from $c$. With the properties of the products in Step 1
+\[\|\mathcal Q(c)-\mathcal Q(c')\|_{H^{\sigma-2}}\le C\bigl(\varkappa+\|c\|_{\mathcal X}+\|c'\|_{\mathcal X}\bigr)\|c-c'\|_{\mathcal X},\]
+where $\varkappa\to0$ for $\lambda\to0$. Let $\chi_1$ be a cut-off function, $\chi_1=1$ for $|y|\le1$, with support in $|y|<2$. The map $c\mapsto-\mathsf S(\chi_1(e+\mathcal Q(c)))$ is a contraction in a small ball of the closed subspace of $\mathcal X$ of functions supported in $\mathcal K$, if $\lambda$ is small. For its fixed point $e+\Phi_0'c+\mathcal Q(c)=(1-\chi_1)(e+\mathcal Q(c))$, which is $0$ for $|y|<1$. So we have data that satisfy the constraints near $y_0$, and they agree with those of $(g,F)$ on $\U$.
+
+\emph{Step 4: the evolution.} We solve \eqref{gf} near $y_0$ with initial data on $S$: the tangential components of the metric are those of $h+k$; lapse, shift and all components of $a$ are those of $Y$; the normal derivatives are determined by $K+K'$, $E+E'$, $Z=0$, $z=0$. These data are in $H^\sigma\times H^{\sigma-1}$, and $\sigma>\frac52$; so there is a unique local solution $Y'$ in the same class \cite{HKM}. On $S\cap\U$ the data are those of $Y$. By the constraints $Z$, $z$ and their normal derivatives vanish on $S$. The equations \eqref{prop} hold in the sense of distributions; they are linear in $(Z,z)$, the coefficients of the second derivatives are $C^1$, those of the first derivatives are continuous, and those of $Z$ are in $L^3$ on slices, since $\widehat\nabla{}^2g'\in H^{\sigma-2}\subset L^3$. As $Z,z\in H^{\sigma-1}$, with $s$-derivatives in $H^{\sigma-2}$, the energy estimate with $H^1\subset L^6$ gives $Z=0$, $z=0$. So $(g',F')$ solves \eqref{EM}.
+
+Let $x\in\U$ be a point slightly to the future of $S$, near $y_0$. Its past curves stay in $\U$ by Proposition~\ref{Pbd}(a) and meet $S$ in $S\cap\U$, where both solutions have the same data. The difference $Y-Y'$ satisfies a linear wave equation with the cones of $g$, whose term of order zero contains $\widehat\nabla{}^2Y'\in L^3$; so it vanishes there. Now let $y_1$ be a point of $q=\beta$ slightly to the future of $S$, near $y_0$, and $B$ a small ball around it.
+\end{proof}
+This proves (c) of Theorem~\ref{T3}. For $\sigma>k_0+\frac32$ the same proof gives $g',A'\in C^{k_0}$, $F'\in C^{k_0-1}$. In all cases $\widehat\nabla{}^2g'$ and $\widehat\nabla F'$ are continuous in $s$ with values in $L^3$, so \eqref{EM} holds almost everywhere on $B$. The solution on $B$ is not unique: one can add to the data a small smooth perturbation with support in the interior of $\mathcal K$ before Step 3. We do not show that two of the resulting extensions are not isometric.
+
+\section{Proof of Theorem~\ref{T1}}\label{sec:proof}
+\subsection{The data}\label{sec:data}
+Let $b_0=(M,0,Q)$ be the black hole and $\{t_*=0\}$, $r\in J=[r_+-\delta_0,r_c+\delta_0]$ the surface of Theorem~\ref{T2}. A spherically symmetric spacelike surface in the solution \eqref{RN} is given by a curve in the $(t,r)$ space with arclength $\ell$ and future unit normal $\nu$. With $V=\nu(r)$ and $'=d/d\ell$ its data are
+\begin{equation}\label{sph}
+\begin{gathered}
+h=d\ell^2+r(\ell)^2g_{S^2},\quad K=K_1d\ell^2+rV\,g_{S^2},\quad E=\frac Q{r^2}\partial_\ell,\quad B=0,\\ V^2=r'^2-\mu(r),\quad V'=r'K_1,
+\end{gathered}
+\end{equation}
+where $K=\half\Le_\nu g$. Conversely, a smooth function $r(\ell)>0$ with $r'^2>\mu(r)$ defines such data, with $V=\pm(r'^2-\mu)^{1/2}$ and $K_1=(r''-\half\mu'(r))/V$. The two ends of the arc $\{t_*=0,r\in J\}$ are in $\mu<0$. As in \cite[Section 8.1]{DA} we continue the function $r$ beyond both ends inside $\mu<0$ such that it becomes constant, $r=R_1\in(r_-,r_+)$ at one and $r=R_2>r_c$ at the other end, and glue two copies along these \emph{cylinders}, with $r,V,K_1$ even under the two reflections and $E=Qr^{-2}\partial_\ell$ everywhere. This gives smooth data $d_0$ on $\Sigma=S^1\times S^2$. We choose $R_1\ne Q^2/M$. Let $\mathfrak r$ be the reflection of $S^1$ about the centre $\ell=0$ of the cylinder $r=R_1$; it also fixes the centre of the other one.
+
+$\mathcal O$ is the set of all smooth data on $\Sigma$ whose restriction to one of the two arcs $\{t_*=0,r\in J\}$ is so close to that of $d_0$ in $H^{21}$ that Theorem~\ref{T2}, with the $\rho$ chosen in Section~\ref{sec:end}, applies and $b$ is in the neighbourhood that Theorem~\ref{T3} needs. $\mathcal O$ is open and contains $d_0$.
+
+\subsection{Data without Killing fields}
+That a set of data is open does not by itself show that it contains data without symmetry, because at data with Killing fields the solutions of the constraints need not form a manifold. We use a finite group to avoid this.
+\begin{lemma}\label{Lnokill} $\mathcal O$ contains data whose developments have no Killing field except $0$.
+\end{lemma}
+\begin{proof} \emph{The group.} Let $\mathbb T\subset SO(3)$ be the group of the $12$ rotations of a tetrahedron that preserve the polynomial $Y=x_1x_2x_3$, acting on the factor $S^2$, and let $\tau$ act on data by
+\begin{equation}\label{tau}
+(h,K,E,B)\mapsto(\mathfrak r^*h,\mathfrak r^*K,-\mathfrak r^*E,-\mathfrak r^*B).
+\end{equation}
+Since \eqref{EM} is invariant under $F\mapsto-F$, the constraint map $\Phi$ on $\Sigma$ is equivariant under the group $\GG$ that is generated by $\mathbb T$ and $\tau$, if $\tau$ acts on triples (function, covector, function) by $(\mathfrak r^*,\mathfrak r^*,-\mathfrak r^*)$. The data $d_0$ are invariant under $\GG$: under $\mathfrak r$ the vector $\partial_\ell$ changes its sign. We write $B=d\mathsf a$ with a $1$-form $\mathsf a$ and consider $\Phi$ as a map of $(h,K,E,\mathsf a)$.
+
+\emph{Surjectivity.} By Moncrief \cite{Mon} and, with the Maxwell field, Arms \cite{Arm}, the derivative $\Phi'(d_0)$ has closed range in the Sobolev spaces, and the orthogonal complement of its range is a finite-dimensional space of smooth triples that correspond to the pairs $(X,\lambda)$, where $X$ is a Killing field of the development of $d_0$ and $\lambda$ a function with $\iota_XF=-d\lambda$; the first two entries are the normal and tangential part of $X$. The cosmological constant changes nothing in the arguments. The development of $d_0$ is locally a part of the solution \eqref{RN}, on which $r$ is a function of the scalar $|T|^2=Q^4r^{-8}$. So Killing fields are tangent to the hypersurfaces of constant $r$, which are products of a line with a round sphere, and it follows that they are $X=a_0k_0+R$ with the static field $k_0$, the rotated gradient of $r$ in the $(t,r)$ space, a constant $a_0$ and a rotation $R$. Suppose that such a pair is invariant under $\GG$. $\mathbb T$ has no fixed vector in $\R^3$ except $0$, so $R=0$. The reflection $\mathfrak r$ preserves $r$ and changes the orientation of the $(t,r)$ space but not that of time, so it maps $k_0$ to $-k_0$, and $a_0=0$. Then $\lambda$ is constant and $\lambda=-\lambda=0$.
+
+Now let $f$ be an invariant triple. For $\varsigma$ in the orthogonal complement of the range, $\langle f,\varsigma\rangle=\langle f,\bar\varsigma\rangle$ with the average $\bar\varsigma$ over $\GG$, which is again in this complement and invariant, so $\bar\varsigma=0$. Hence $f=\Phi'(d_0)\dot d$ for some $\dot d$, and after averaging $\dot d$ is invariant. So $\Phi'(d_0)$ is surjective between the spaces of invariant elements, and by the implicit function theorem every invariant smooth $d_1$ with $\Phi'(d_0)d_1=0$ is tangent to a curve $d_\epsilon=d_0+\epsilon d_1+O(\epsilon^2)$ of invariant solutions of the constraints. The correction can be taken in the range of the adjoint operator; it then solves an elliptic system, so it is smooth, and the estimate holds with all derivatives. For small $\epsilon$ we have $d_\epsilon\in\mathcal O$.
+
+\emph{The perturbation.} Let $S_A=\epsilon_A{}^B\partial_BY$ on the unit sphere, with $Y=x_1x_2x_3$, a spherical harmonic with $\ell=3$. It is divergence-free, and $\ang^B(\ang_BS_A+\ang_AS_B)=-10\,S_A$. Let $k(\ell)$ be a smooth function with $k(-\ell)=-k(\ell)$ and with support in the interior of the cylinder $r=R_1$ and, if one likes, of the arcs, $k\not\equiv0$ on the cylinder. Let $d_1$ be the perturbation with $\delta h=0$, $\delta E=0$, $\delta B=0$ and
+\begin{equation}\label{pert}
+\delta K=k\,(d\ell\otimes S+S\otimes d\ell)+\tfrac1{10}\,(r^2k)'\,(\ang_AS_B+\ang_BS_A).
+\end{equation}
+It is invariant under $\GG$. One computes $\tr\delta K=0$, $\langle K,\delta K\rangle=0$ and $\dv\delta K=0$, so $\Phi'(d_0)d_1=0$. The magnetic part $H_{ij}$ of the Weyl tensor is the symmetric part of $\epsilon_i{}^{mn}\nabla_mK_{nj}$; the matter contributes only to the antisymmetric part. For \eqref{sph} $H=0$, and
+\begin{equation}\label{curl}
+\delta H_{\ell\ell}=\pm\,12\,k\,Y/r^2 .
+\end{equation}
+Consider the scalar $\mathcal P=C_{\alpha\beta\gamma\delta}{}^*C^{\alpha\beta\gamma\delta}$ of the metric, a constant multiple of $E^W_{ij}H^{ij}$ with the electric part $E^W$ of the Weyl tensor. For $d_0$ we have $\mathcal P=0$ and $E^W=\mathsf w\,(d\ell^2-\half r^2g_{S^2})$ with $\mathsf w=-2(Mr-Q^2)r^{-4}$. As $\delta H$ is trace-free, $\mathcal P_\epsilon=\epsilon\mathcal P_1+O(\epsilon^2)$ for $d_\epsilon$, and on the cylinder $\mathcal P_1=c_0kY$ with a constant $c_0\ne0$, because $R_1\ne Q^2/M$.
+
+\emph{No Killing fields.} Suppose that for a sequence $\epsilon_n\to0$ the development of $d_{\epsilon_n}$ has a Killing field $X_n\ne0$. A Killing field is determined by its value and first derivative at one point through a linear system of ordinary differential equations along curves. So we may normalise these values and pass to a subsequence such that $X_n$ converges in $C^1$ near $\Sigma$ to a Killing field $X\ne0$ of the development of $d_0$. From $X_n\mathcal P_{\epsilon_n}=0$ we get $X\mathcal P_1=0$. On the cylinder $\Sigma$ is a hypersurface $r=\text{const}$, so $k_0$ is tangent to $\Sigma$ and equal to $\pm(-\mu(R_1))^{1/2}\partial_\ell$. With $X=a_0k_0+R$ we obtain
+\[\pm a_0(-\mu(R_1))^{1/2}\,k'(\ell)\,Y+k(\ell)\,RY=0 .\]
+At a point of the cylinder with $k\ne0$ it says that $RY$ is a constant multiple of $Y$. Since the integral of $Y\,RY$ over $S^2$ is $0$, we get $RY=0$. As $Y$ is not invariant under the rotations about any axis, $R=0$. Then $a_0k'=0$ and $a_0=0$, a contradiction. So for small $\epsilon\ne0$ the development of $d_\epsilon$ has no Killing field.
+\end{proof}
+
+\subsection{Developments of parts of the data}
+Let $\M$ be the maximal globally hyperbolic development of data in $\mathcal O$. A \emph{future development} of the data on a spacelike surface $S$ is a smooth solution $\mathcal D$ with past boundary $S$ that induces these data, such that every past inextendible causal curve in $\mathcal D$ meets $S$.
+\begin{lemma}[{\cite[Lemma 8.1]{DA}}]\label{Lemb} Let $S\subset\M$ be a spacelike hypersurface that is acausal in $\M$, and $\mathcal D$ a future development of the data on $S$. Then the inclusion of $S$ extends to an isometric embedding $\mathcal D\to\M$, and past curves from points of the image stay in the image until they meet $S$. If $S'\subset\mathcal D\setminus S$ is acausal in $\mathcal D$, then its image is acausal in $\M$.
+\end{lemma}
+\begin{proof} We repeat the argument of \cite{DA}. Attach to $\mathcal D$ a thin past development of the data on $S$; then $\mathcal D$ is globally hyperbolic with Cauchy surface $S$. Exhaust $S$ by compact domains $\mathcal Z$ with smooth boundary. It is enough to embed the domain of dependence $\mathcal D_{\mathcal Z}$ of the interior of $\mathcal Z$ in $\mathcal D$; the embeddings are unique and fit together. By \cite[Theorem 1.1]{BS} there is a spacelike Cauchy surface $\Sigma_{\mathcal Z}$ of $\M$ that contains $\mathcal Z$. Let $\M_{\mathcal Z}$ be the domain of dependence of $\operatorname{int}\mathcal Z$ in $\M$ and $\widehat\M$ the maximal development of the data on $\operatorname{int}\mathcal Z$. It contains $\M_{\mathcal Z}$ and $\mathcal D_{\mathcal Z}$. We show $\widehat\M=\M_{\mathcal Z}$.
+
+Glue $\M$ and $\widehat\M$ along $\M_{\mathcal Z}$. If the result is not Hausdorff, there are $x_n\in\M_{\mathcal Z}$ with limits $x\in\widehat\M$ and $x'\in\M\setminus\M_{\mathcal Z}$, say to the future of $\Sigma_{\mathcal Z}$. Let $x_+$ be in the timelike future of $x$ in $\widehat\M$. For large $n$ all past curves from $x_n$ meet $\operatorname{int}\mathcal Z$ in the compact set $\mathcal C=J^-_{\widehat\M}(x_+)\cap\operatorname{int}\mathcal Z$; this holds in $\widehat\M$, hence in $\M_{\mathcal Z}$, and hence in $\M$, because a past curve cannot leave $\M_{\mathcal Z}$ before it meets $\operatorname{int}\mathcal Z$. Every point of $J^-(x')\cap\Sigma_{\mathcal Z}$ is a limit of points of $\Sigma_{\mathcal Z}$ in the timelike past of $x'$, or equal to $x'\in\Sigma_{\mathcal Z}$. The former are in the past of $x_n$ for large $n$. So $J^-(x')\cap\Sigma_{\mathcal Z}\subset\mathcal C\subset\operatorname{int}\mathcal Z$, that is, $x'\in\M_{\mathcal Z}$, a contradiction. So the glued space is a solution, and $\Sigma_{\mathcal Z}$ is a Cauchy surface of it: the part in $\M$ of an inextendible causal curve is one inextendible causal curve of $\M$. By the maximality of $\M$ it is $\M$, so $\widehat\M=\M_{\mathcal Z}$.
+
+For the last statement let a future directed causal curve of $\M$ go from $x_1$ to $x_2$, both in $S'$. Follow it from $x_2$ to the past; it stays in $\mathcal D$ until it meets $S$. If it reaches $x_1$ before, $S'$ is not acausal in $\mathcal D$. Otherwise there is $x_3\in S$ in the future of $x_1$, while $x_1\in\mathcal D\setminus S$ has a point of $S$ in its past; so $S$ is not acausal.
+\end{proof}
+We apply the lemma three times. $N_1$ is the solution on the slab of Theorem~\ref{T2} without its lateral boundary, with $S$ the open arc $\{t_*=0\}$ in $\Sigma$; past directed curves move away from the lateral boundary. $N_2$ is the solution of Section~\ref{sec:to}, with $S$ the late part of $\{r=r_A\}$, where $r_A$ is in the slab. This $S$ is acausal in $N_1$, because $-r$ is a time function near and below $r=r_A$ at late times. $N_3$ is $\U$ with $S=\{q=q_1,s<s_0\}$, where $s_0$ is so negative that $S\subset N_2$; it is acausal in $N_2$ for the same reason, and by Proposition~\ref{Pbd}(c) past curves from $\U$ meet it. From now on these are subsets of $\M$.
+
+\subsection{Points near the boundary leave $\M$}
+\begin{lemma}[compare {\cite[Lemma 8.2]{DA}}]\label{Lleave} Let $x_n\in\U$ converge in the coordinates $(s,q,\theta)$ to a point $x$ of $q=\beta$ with $s(x)<s_0$. Then no subsequence of $x_n$ converges in $\M$.
+\end{lemma}
+\begin{proof} Let $r_B\in(r_+,r_c)$ and let $\gamma_B$ be the curve $r=r_B$ with constant angles in $N_1$, $x_*$ a late point on it. By Proposition~\ref{Pbd}(d) there is a past curve $c$ from $x$ in the hypersurface $q=\beta$, defined for all $s\le s(x)$. Let $s'\ll0$, and let $x'$ be slightly in the timelike past of $c(s')$ with $q(x')<q_1$. Then $x'$ is in the timelike past of $x$ and therefore, for $n\ge n(s')$, in that of $x_n\in\U$. By Proposition~\ref{Pbd}(a) $x'\in\U$, so a past curve from $x'$ reaches $q=q_1$, at a point with $s<s'$, that is, with $u\ge-C-s'/\kappa(b)$. From there one can go to the past along a timelike curve orthogonal to the surfaces of constant $r$ to $r=r_A$, with a bounded change of $u$, since $-r$ is a time function with bounded range and the metric is close to a stationary one. On $r=r_A$ the difference $u-t_*$ is bounded, and every late point of this surface can be reached from a point of $\gamma_B$ by a timelike curve that needs a bounded time $t_*$: for $b_0$ take curves with $d(t+r_*)=-\varrho\,dr$ and constant angles, $\varrho>0$ small, which cross the event horizon, after a change of the angles near $r=r_B$; they are timelike with a uniform margin, so the same holds for our metric at late times.
+
+Together there is a causal curve in $\M$ from a point of $\gamma_B$ to $x_n$, where the time $t_*$ of this point tends to infinity for $s'\to-\infty$. The part of $\gamma_B$ between $x_*$ and this point has a length that tends to infinity. So the Lorentzian distance in $\M$ from $x_*$ to $x_n$ tends to infinity. If a subsequence converged to $\bar x\in\M$, take $x_+$ in the timelike future of $\bar x$. The distance from $x_*$ to $x_+$ would be infinite, which is impossible in a globally hyperbolic spacetime \cite[Chapter 14]{ON}.
+\end{proof}
+
+\subsection{End of the proof}\label{sec:end}
+Fix $\Lambda,M$ with $0<\Lambda M^2<2/9$. By Proposition~\ref{Pmodes} $\alpha/\kappa_-\to\lambda_*>2$ for $|Q|\to Q_{\rm ext}$. By \eqref{gam0} $\gamma_0$ converges to the positive number that belongs to the extremal solution, where the photon sphere is at a positive distance from the double horizon, while $\kappa_-\to0$. So there is $Q_1$ with $\min(\alpha,\gamma_0)>2\kappa_-$ for $Q_1<|Q|<Q_{\rm ext}$. Let $b_0$ be such a black hole. Choose $\rho$ with $2\kappa_-<\rho<\min(\alpha,\gamma_0)$, then $N$ with $2<N<\rho/\kappa_-$, then $\sigma\in(\frac52,N+\half)$ and $r_A\in(r_+-\delta_0,r_+)$ in the smaller slab of Theorem~\ref{T2}. For $b$ near $b_0$ we have $\rho\ge N\kappa(b)$. This fixes $\mathcal O$ in Section~\ref{sec:data}.
+
+Take data in $\mathcal O$. After a constant duality rotation of $F$, which preserves \eqref{EM}, $T$ and the regularity, Theorem~\ref{T2} gives a solution on the slab with rate $\rho$. On $r=r_A$ the difference $u-t_*$ is bounded, so the hypotheses of Theorem~\ref{T3} hold. Take $B$, $y_1$, $(g',F')$ as in Proposition~\ref{Pbeyond}, with $B$ so small that $B\cap\U=B\cap\{q>\beta\}$ is connected; this is possible since $\beta$ has a small Lipschitz constant. Glue $B$ to $\M$ along $B\cap\U$, which is an open subset of both. The coordinates $(s,q,\theta)$ are smooth on $\U\subset\M$. The space $\widetilde\M$ that we obtain is Hausdorff: otherwise a sequence in $B\cap\U$ would converge to a point of $\M$ and to a point of $B$ outside $\U$, which is a point of $q=\beta$, in contradiction to Lemma~\ref{Lleave}. So $\widetilde\M$ is a connected Lorentzian manifold with $\widetilde g\in C^{1,\delta}$, $\widetilde F\in C^{0,\delta}$, second derivatives of $\widetilde g$ and first derivatives of $\widetilde F$ in $L^3_{\rm loc}$, and \eqref{EM} holds almost everywhere. Since $\widetilde g$ is $C^1$ and $\widetilde F$ continuous, there is no contribution from the hypersurface $q=\beta$, and \eqref{EM} holds in the weak sense. $\M$ is a proper open subset. The integral curve of $T=\partial_s-\half D_q$ through $y_1$ is timelike and goes from $q>\beta$ to $q<\beta$, because $|\partial_s\beta|$ is small. So it leaves $\M$ to the future. The boundary of $\M$ in $\widetilde\M$ is $B\cap\{q=\beta\}$, by Lemma~\ref{Lleave}; it is null at almost every point by Proposition~\ref{Pbd}(d), and $|\beta|\le Ce^{Ns}$. At the end undo the duality rotation. With Lemma~\ref{Lnokill} this proves (a), (b), (c).
+
+(d) If $\lambda_*>k+1$, we can choose $Q_1$, $\rho$ and $N$ with $N>k+1$, and then $\sigma>k+\frac32$, so that $\widetilde g$ is $C^k$ and $\widetilde F$ is $C^{k-1}$. By Section~\ref{sec:modes} $\lambda_*>3$ is equivalent to $\Lambda M^2>(17\sqrt5-31)/36$. \qed
+
+\section{Programs and numbers}\label{sec:num}
+The proofs do not use a computer. Three short programs accompany the paper \cite{Repo}.
+
+\texttt{gauge\_weights.py} computes with exact rational arithmetic the terms with one derivative $\partial_q$ at $q=0$ in the linearisation of \eqref{gf}, from the full four-dimensional Ricci tensor, for two black holes with three horizons ($\Lambda M^2=0.107$ and $0.169$), and compares them with \eqref{table} and \eqref{rest}. As controls it shows that without the damping terms the entries $2,1,1,1$ appear for $h_{qq}$, $h_{qA}$ and $a_q$, that a wrong sign of these terms is noticed, and that a wrong field does not solve the equations. \texttt{constraints.py} checks with exact arithmetic the identities for \eqref{ops}, the statements on \eqref{pert} and \eqref{curl}, and the number $(17\sqrt5-31)/36$, also with controls.
+
+\texttt{modes.py} is an illustration in floating point arithmetic, without error bounds. It computes the slowest modes of the axial equations \eqref{V} for $\ell\le5$ by collocation. The polar equations have the same modes \cite[Lemma 9]{C2} and were not computed. For charge zero the program reproduces frequencies that are printed in \cite{Zh}; a wrong potential is noticed. The results are in Table~\ref{tab}. Near the extremal charge the slowest mode is that with $\ell=2$ and the sign $-$, purely damped, and its rate approaches $\lambda_*\kappa_-$. But for small $\Lambda M^2$ the charge has to be very close to the extremal one before the rate exceeds $2\kappa_-$. The proof uses only the limit, which is a theorem in \cite{C2}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{cccccc}
+$\Lambda M^2$&$|Q|/M$&$(r_+-r_-)/r_0$&slowest rate$/\kappa_-$&mode&limit $\lambda_*$\\\hline
+0.0074&1.00120&0.020&1.972&$\ell=2,-$&2.0121\\
+0.0074&1.00125&0.004&2.004&$\ell=2,-$&2.0121\\
+0.0616&1.01112&0.020&2.077&$\ell=2,-$&2.1207\\
+0.0616&1.01116&0.004&2.112&$\ell=2,-$&2.1207\\
+0.1815&1.04192&0.020&2.692&$\ell=2,-$&2.7670\\
+0.1815&1.04195&0.004&2.752&$\ell=2,-$&2.7670\\
+0.2191&1.05856&0.020&2.850&$\ell=1,+$&4.8053\\
+0.2191&1.05858&0.004&4.745&$\ell=2,-$&4.8053
+\end{tabular}
+\caption{Numerical values, axial modes with $\ell\le5$; not used in the proof. $r_0=\half(r_-+r_+)$. The mode in the seventh row has $|\re\omega|/\kappa_-\approx33$ and belongs to the photon sphere.}\label{tab}
+\end{table}
+
+\section*{Status, and use of artificial intelligence}
+This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Arm} J.~M.~Arms, Linearization stability of the Einstein--Maxwell system, J.\ Math.\ Phys.\ 18 (1977) 830--833.
+\bibitem{BS} A.~N.~Bernal, M.~S\'anchez, Further results on the smoothability of Cauchy hypersurfaces and Cauchy time functions, Lett.\ Math.\ Phys.\ 77 (2006) 183--197, arXiv:gr-qc/0512095.
+\bibitem{C1} A.~Canli, The slowly decaying quasinormal modes of near-extremal Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.1, 30 December 2026, \url{https://github.com/arhancanli/quantavane-near-extremal-censorship}.
+\bibitem{C2} A.~Canli, Slowly decaying gravitational and electromagnetic modes of near-extremal Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-near-extremal-gravitational-modes}.
+\bibitem{C3} A.~Canli, Smooth spherically symmetric perturbations of near-extremal Reissner--Nordstr\"om--de Sitter black holes: exterior stability and weak extensions across the inner horizon, preprint, version 1.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-inner-horizon-weak-extensions}.
+\bibitem{C4} A.~Canli, Inner horizons of nearly extremal Reissner--Nordstr\"om--de Sitter black holes: classically regular, quantum mechanically singular, preprint, version 1.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-inner-horizon-classical-quantum}.
+\bibitem{Repo} {\raggedright A.~Canli, programs of this paper, \url{https://github.com/arhancanli/quantavane-inner-horizon-no-symmetry}.\par}
+\bibitem{CCDHJ} V.~Cardoso, J.~L.~Costa, K.~Destounis, P.~Hintz, A.~Jansen, Quasinormal modes and strong cosmic censorship, Phys.\ Rev.\ Lett.\ 120 (2018) 031103, arXiv:1711.10502.
+\bibitem{CBG} Y.~Choquet-Bruhat, R.~Geroch, Global aspects of the Cauchy problem in general relativity, Comm.\ Math.\ Phys.\ 14 (1969) 329--335.
+\bibitem{Chr} D.~Christodoulou, The formation of black holes in general relativity, EMS Monographs in Mathematics, Z\"urich, 2009, arXiv:0805.3880.
+\bibitem{CGNS} J.~L.~Costa, P.~M.~Gir\~ao, J.~Nat\'ario, J.~D.~Silva, On the occurrence of mass inflation for the Einstein--Maxwell-scalar field system with a cosmological constant and an exponential Price law, Comm.\ Math.\ Phys.\ 361 (2018) 289--341, arXiv:1707.08975.
+\bibitem{DL} M.~Dafermos, J.~Luk, The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon, Ann.\ of Math.\ 202 (2025) 309--630, arXiv:1710.01722.
+\bibitem{DSR} M.~Dafermos, Y.~Shlapentokh-Rothman, Rough initial data and the strength of the blue-shift instability on cosmological black holes with $\Lambda>0$, Class.\ Quantum Grav.\ 35 (2018) 195010, arXiv:1805.08764.
+\bibitem{DA} I.~D'Ambrosio, Strong cosmic censorship fails for smooth Einstein--Maxwell data with a positive cosmological constant, preprint, version 1, Zenodo, 26 December 2026, doi:10.5281/zenodo.25663791.
+\bibitem{DDSG} A.~Davey, O.~J.~C.~Dias, D.~Sola Gil, Strong cosmic censorship in Kerr--Newman--de Sitter, JHEP 07 (2024) 113, arXiv:2404.03724.
+\bibitem{DERS} O.~J.~C.~Dias, F.~C.~Eperon, H.~S.~Reall, J.~E.~Santos, Strong cosmic censorship in de Sitter space, Phys.\ Rev.\ D 97 (2018) 104060, arXiv:1801.09694.
+\bibitem{DRS} O.~J.~C.~Dias, H.~S.~Reall, J.~E.~Santos, Strong cosmic censorship: taking the rough with the smooth, JHEP 10 (2018) 001, arXiv:1808.02895.
+\bibitem{Dy} S.~Dyatlov, Spectral gaps for normally hyperbolic trapping, Ann.\ Inst.\ Fourier 66 (2016) 55--82, arXiv:1403.6401.
+\bibitem{Gu} S.~Gurriaran, Non-linear instability of the Kerr Cauchy horizon near $i_+$, arXiv:2603.17911 (2026).
+\bibitem{H} P.~Hintz, Non-linear stability of the Kerr--Newman--de Sitter family of charged black holes, Ann.\ PDE 4 (2018) 11, arXiv:1612.04489.
+\bibitem{HV} P.~Hintz, A.~Vasy, Analysis of linear waves near the Cauchy horizon of cosmological black holes, J.\ Math.\ Phys.\ 58 (2017) 081509, arXiv:1512.08004.
+\bibitem{HV16} P.~Hintz, A.~Vasy, Global analysis of quasilinear wave equations on asymptotically Kerr--de Sitter spaces, Int.\ Math.\ Res.\ Not.\ 2016 (2016) 5355--5426, arXiv:1404.1348.
+\bibitem{HV18} P.~Hintz, A.~Vasy, The global non-linear stability of the Kerr--de Sitter family of black holes, Acta Math.\ 220 (2018) 1--206, arXiv:1606.04014.
+\bibitem{HWZ} S.~Hollands, R.~M.~Wald, J.~Zahn, Quantum instability of the Cauchy horizon in Reissner--Nordstr\"om--deSitter spacetime, Class.\ Quantum Grav.\ 37 (2020) 115009, arXiv:1912.06047.
+\bibitem{HKM} T.~J.~R.~Hughes, T.~Kato, J.~E.~Marsden, Well-posed quasi-linear second-order hyperbolic systems with applications to nonlinear elastodynamics and general relativity, Arch.\ Rational Mech.\ Anal.\ 63 (1977) 273--294.
+\bibitem{KV} C.~Kehle, M.~Van de Moortel, Strong cosmic censorship in the presence of matter: the decisive effect of horizon oscillations on the black hole interior geometry, Anal.\ PDE 17 (2024) 1501--1592, arXiv:2105.04604.
+\bibitem{KI} H.~Kodama, A.~Ishibashi, Master equations for perturbations of generalised static black holes with charge in higher dimensions, Prog.\ Theor.\ Phys.\ 111 (2004) 29--73, arXiv:hep-th/0308128.
+\bibitem{LO} J.~Luk, S.-J.~Oh, Strong cosmic censorship in spherical symmetry for two-ended asymptotically flat initial data I, II, Ann.\ of Math.\ 190 (2019) 1--111, arXiv:1702.05715; Ann.\ PDE 5 (2019) 6, arXiv:1702.05716.
+\bibitem{LS} J.~Luk, J.~Sbierski, Instability results for the wave equation in the interior of Kerr black holes, J.\ Funct.\ Anal.\ 271 (2016) 1948--1995, arXiv:1512.08259.
+\bibitem{Lu} J.~Luk, J.~Sbierski, The formation of a weak null singularity in the interior of generic rotating black holes, arXiv:2604.04877 (2026).
+\bibitem{MOT} Y.~Mao, S.-J.~Oh, Z.~Tao, Initial data gluing in the asymptotically flat regime via solution operators with prescribed support properties, arXiv:2308.13031 (2023).
+\bibitem{MT} Y.~Mao, Z.~Tao, Localized initial data for Einstein equations, arXiv:2210.09437 (2022).
+\bibitem{Mon} V.~Moncrief, Spacetime symmetries and linearization stability of the Einstein equations I, II, J.\ Math.\ Phys.\ 16 (1975) 493--498; 17 (1976) 1893--1902.
+\bibitem{ON} B.~O'Neill, Semi-Riemannian geometry with applications to relativity, Academic Press, 1983.
+\bibitem{Ro} F.~Rossetti, Strong cosmic censorship for the spherically symmetric Einstein--Maxwell--charged-Klein--Gordon system with positive $\Lambda$: stability of the Cauchy horizon and $H^1$ extensions, Ann.\ Henri Poincar\'e 26 (2025) 675--753, arXiv:2309.14420.
+\bibitem{Sa} S.~Sarkar, S.~Gera, A.~Chowdhury, C.~Singha, S.~M.~Dasan, S.~Chakraborty, Quasinormal modes of Kerr--Newman--de Sitter black holes: linear stability and strong cosmic censorship conjecture, arXiv:2611.09606 (2026).
+\bibitem{Zh} A.~Zhidenko, Quasi-normal modes of Schwarzschild--de Sitter black holes, Class.\ Quantum Grav.\ 21 (2004) 273--280, arXiv:gr-qc/0307012.
+\end{thebibliography}
+\end{document}
